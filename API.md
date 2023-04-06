@@ -36,7 +36,7 @@ To issue direct awards the Relying Party - a.k.a. SIS - will need to provide a c
 sequenceDiagram
     participant Relying Party
     participant eduBadges
-    Relying Party->>eduBadges: https://api-test.edubadges.nl/issuer/badgeclasses/context/<course_identifier>
+    Relying Party->>eduBadges: https://edubadges.nl/manage/badgeclasses/context/<course_identifier>
     eduBadges->>eduBadges: Display Badgeclass-picker
     Note right of eduBadges: Store course-identifier
     eduBadges->>Relying Party: Response status
