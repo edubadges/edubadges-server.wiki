@@ -24,6 +24,8 @@ sequenceDiagram
     eduBadges->>OIDC-NG: Introspect token
     OIDC-NG->>eduBadges: Token user information
     eduBadges->>eduBadges: Lookup user
+    Note right of eduBadges: Validate user permissions
     eduBadges->>eduBadges: Direct awarding
     eduBadges->>Relying Party: Response status
+    Relying Party->>Relying Party: User feedback
 ```
