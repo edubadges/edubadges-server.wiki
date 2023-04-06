@@ -29,3 +29,16 @@ sequenceDiagram
     eduBadges->>Relying Party: Response status
     Relying Party->>Relying Party: User feedback
 ```
+
+To issue direct awards the Relying Party - a.k.a. SIS - will need to provide a course identifier to lookup the Badgeclass. This identifier needs to be linked to the Badgeclass prior before any direct awards can be issued. 
+
+```mermaid
+sequenceDiagram
+    participant Relying Party
+    participant eduBadges
+    Relying Party->>eduBadges: https://api-test.edubadges.nl/issuer/badgeclasses/context/<course_identifier>
+    eduBadges->>eduBadges: Display Badgeclass-picker
+    Note right of eduBadges: Store course-identifier
+    eduBadges->>Relying Party: Response status
+    Relying Party->>Relying Party: User feedback
+```
