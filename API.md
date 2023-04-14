@@ -15,8 +15,8 @@ sequenceDiagram
     Institution IdP->>EB: SAML response
     EB->>OIDC-NG: SAML response
     OIDC-NG->>Relying Party: Code
-    Note right of Relying Party: Backend channel
     Relying Party->>OIDC-NG: Token endpoint
+    Note right of Relying Party: Backend channel
     OIDC-NG->>Relying Party: Access token
     Relying Party->>eduBadges: Direct award API POST
     Note right of Relying Party: Course identifier, EPPN students
