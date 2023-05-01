@@ -11,6 +11,7 @@ sequenceDiagram
     Note right of Relying Party: client_id & secret
     OIDC-NG->>Relying Party: Code
     Relying Party->>OIDC-NG: Token endpoint
+    Note right of Relying Party: Backend channel
     OIDC-NG->>Relying Party: JWT token
     Relying Party->>eduBadges: Direct award API POST
     Note right of Relying Party: BadgeClass entity_id, EPPN students
