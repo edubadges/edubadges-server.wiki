@@ -1,6 +1,31 @@
 ## External API
 
-The eduBadges API is protected with OpenID Connect. In order to use the API an external client - a.k.a. Relying Party - will need a personal bearer access_token.
+The eduBadges API is protected with OpenID Connect. For the PoC we will start with the Auth2.0 `client_credentials` flow. The SIS must be added as a Relying Party with the `client_credentials` grant type and the correct scope: `edubadges.nl/sis`
+
+```mermaid
+sequenceDiagram
+    participant Relying Party
+    participant OIDC-NG
+    participant eduBadges
+    Relying Party->>OIDC-NG: Token URL
+    Note right of Relying Party: client_id & secret
+    OIDC-NG->>Relying Party: Code
+    Relying Party->>OIDC-NG: Token endpoint
+    OIDC-NG->>Relying Party: JWT token
+    Relying Party->>eduBadges: Direct award API POST
+    Note right of Relying Party: BadgeClass entity_id, EPPN students
+    Note right of eduBadges: Bearer token
+    eduBadges->>OIDC-NG: Introspect token
+    OIDC-NG->>eduBadges: Token client information
+    eduBadges->>eduBadges: Lookup institution
+    Note right of eduBadges: Lookup admin user of the institution
+    eduBadges->>eduBadges: Direct awarding
+    eduBadges->>Relying Party: Response status
+    Relying Party->>Relying Party: User feedback
+```
+
+
+If we decide that we want personal bearer tokens, then a user must obtain this using the authorisation flow.
 
 ```mermaid
 sequenceDiagram
@@ -30,15 +55,13 @@ sequenceDiagram
     Relying Party->>Relying Party: User feedback
 ```
 
-To issue direct awards the Relying Party - a.k.a. SIS - will need to provide a course identifier to lookup the Badgeclass. This identifier needs to be linked to the Badgeclass prior before any direct awards can be issued. 
+To issue direct awards the Relying Party - a.k.a. SIS - will need to provide the entity_id to lookup the Badgeclass. The entity_id will be stored in the SIS. When an administrator looks up the Badgeclass in eduBadges then the entity_id can be copied to the clipboard in the Badgeclass detail page. 
 
 ```mermaid
 sequenceDiagram
-    participant Relying Party
+    participant SIS
     participant eduBadges
-    Relying Party->>eduBadges: https://edubadges.nl/manage/badgeclasses/context/<course_identifier>?redirect_url=https%3A%2F%2Fsis.nl
-    eduBadges->>eduBadges: Display Badgeclass-picker
-    Note right of eduBadges: Store course-identifier
-    eduBadges->>Relying Party: Redirect back to https://sis.nl
-    Relying Party->>Relying Party: User feedback
+    eduBadges->>eduBadges: Details Badgeclass
+    Note right of eduBadges: Copy the entity_id
+    SIS->>SIS: Store the entity_id in the SIS
 ```
