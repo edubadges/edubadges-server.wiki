@@ -26,7 +26,7 @@ sequenceDiagram
 ```
 
 ```mermaid
-graph LR
+graph UD
 A[Hard edge] -->B(Round edge)
     B --> C{Decision}
     C -->|One| D[Result one]
