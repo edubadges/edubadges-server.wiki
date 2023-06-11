@@ -25,14 +25,6 @@ sequenceDiagram
     Relying Party->>Relying Party: User feedback
 ```
 
-```mermaid
-graph TD
-A[Hard edge] -->B(Round edge)
-    B --> C{Decision}
-    C -->|One| D[Result one]
-    C -->|Two| E[Result two]
-```
-
 If we decide that we want personal bearer tokens, then a user must obtain this using the authorisation flow.
 
 ```mermaid
