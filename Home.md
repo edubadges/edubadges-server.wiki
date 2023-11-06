@@ -1,6 +1,6 @@
 # Welcome to the EduBadges METADATA wiki.
 
-A general overview of the rationale behind the EduBadges Metadatamodel and how this relates to other elements is provided using the [ROSA scan structure](https://www.wikixl.nl/wiki/rosa/index.php/ROSA_Architectuurscan):
+A general overview of the rationale behind the EduBadges Metadatamodel and how this relates to other elements is provided using the [ROSA scan structure](https://www.wikixl.nl/wiki/rosa/index.php/ROSA_Architectuurscan) (in Dutch):
 
 * [Doel / Purpose](./purpose)
 * [Werkingsgebied / Implementations](./implementations)
