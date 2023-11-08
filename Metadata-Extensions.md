@@ -6,17 +6,17 @@ These metadata extensions have been implemented in [edubadges](http://edubadges.
 
 ## Metadata extensions for the Issuer
 
-* [InstitutionNameExtension](./institution-name-extension) - Name of institution
-* [InstitutionIdentifierExtension](./institution-identifier-extension) - An identifier that identifies the institution
-* [GradingTableExtension](./grading-table-extension) - Reference (URL) to the institution's grading table
+* [InstitutionNameExtension](./metadata/institution-name-extension) - Name of institution
+* [InstitutionIdentifierExtension](./metadata/institution-identifier-extension) - An identifier that identifies the institution
+* [GradingTableExtension](./metadata/grading-table-extension) - Reference (URL) to the institution's grading table
 
 ## Metadata extensions for the Badgeclass
 
-* [LanguageExtension](./language-extension) - Language of instruction
-* [ECTSExtension](./ects-extension) - Number of European Credit Transfer and Accumulation System
-* [StudyLoadExtension](./study-load-extension) - Study load in hours (Studiebelastingsuren / SBU in Dutch)
-* [TimeInvestmentExtension](./time-investment-extension) - Time investment in hours
-* [EQFExtension](./eqfextension) - European Qualifications Framework
-* [LearningOutcomeExtension](./learningoutcomeextension) - Describes the learning outcome
-* [EducationProgramIdentifierExtension](./educationprogramidentifierextension) - An identifier that identifies the education program
+* [LanguageExtension](./metadata/language-extension) - Language of instruction
+* [ECTSExtension](./metadata/ects-extension) - Number of European Credit Transfer and Accumulation System
+* [StudyLoadExtension](./metadata/study-load-extension) - Study load in hours (Studiebelastingsuren / SBU in Dutch)
+* [TimeInvestmentExtension](./metadata/time-investment-extension) - Time investment in hours
+* [EQFExtension](./metadata/eqfextension) - European Qualifications Framework
+* [LearningOutcomeExtension](./metadata/learningoutcomeextension) - Describes the learning outcome
+* [EducationProgramIdentifierExtension](./metadata/educationprogramidentifierextension) - An identifier that identifies the education program
 
