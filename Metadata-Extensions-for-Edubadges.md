@@ -6,20 +6,21 @@ These metadata extensions have been implemented in [edubadges](http://edubadges.
 
 ## Metadata extensions for the Issuer
 
-* [InstitutionNameExtension](./metadata/institution-name-extension) - Name of institution
-* [InstitutionIdentifierExtension](./metadata/institution-identifier-extension) - An identifier that identifies the institution
-* [GradingTableExtension](./metadata/grading-table-extension) - Reference (URL) to the institution's grading table
+* [[InstitutionNameExtension|extensions:InstitutionNameExtension]] - Name of institution
+* [[InstitutionIdentifierExtension|extensions:InstitutionIdentifierExtension]] - An identifier that identifies the institution
+* [[GradingTableExtension|extensions:GradingTableExtension]] - Reference (URL) to the institution's grading table
 
 ## Metadata extensions for the Badgeclass
 
-* [LanguageExtension](./metadata/language-extension) - Language of instruction
-* [ECTSExtension](./metadata/ects-extension) - Number of European Credit Transfer and Accumulation System
-* [StudyLoadExtension](./metadata/study-load-extension) - Study load in hours (Studiebelastingsuren / SBU in Dutch)
-* [TimeInvestmentExtension](./metadata/time-investment-extension) - Time investment in hours
-* [EQFExtension](./metadata/eqfextension) - European Qualifications Framework
-* [LearningOutcomeExtension](./metadata/learningoutcomeextension) - Describes the learning outcome
-* [EducationProgramIdentifierExtension](./metadata/educationprogramidentifierextension) - An identifier that identifies the education program
+* [[LanguageExtension|extensions:LanguageExtension]] - Language of instruction
+* [[ECTSExtension|extensions:ECTSExtension]] - Number of European Credit Transfer and Accumulation System
+* [[StudyLoadExtension|extensions:StudyLoadExtension]] - Study load in hours (Studiebelastingsuren / SBU in Dutch)
+* [[TimeInvestmentExtension|extensions:TimeInvestmentExtension]] - Time investment in hours
+* [[EQFExtension|extensions:EQFExtension]] - European Qualifications Framework
+* [[LearningOutcomeExtension|extensions:LearningOutcomeExtension]] - Describes the learning outcome
+* [[EducationProgramIdentifierExtension|extensions:EducationProgramIdentifierExtension]] - An identifier that identifies the education program
 
+***
 
 ### extensions:InstitutionNameExtension
 Name of institution
@@ -107,5 +108,373 @@ schema.json:
 >          }
 >        },
 >        "required": ["InstitutionIdentifier"]
+>      }
+
+### extensions:GradingTableExtension
+Reference (URL) to the institution's grading table.
+
+_Example: https://www.eur.nl/onderwijs/praktische-zaken/afstuderen/ects-grading-table_
+
+json:
+>      { 
+>         "extensions:GradingTableExtension": {
+>            "@context":"https://w3id.org/openbadges/extensions/GradingTableExtension/context.json",
+>            "type": ["Extension", "extensions:GradingTableExtension"], 
+>            "GradingTableURL": "https://www.eur.nl/onderwijs/praktische-zaken/afstuderen/ects-grading-table" 
+>         } 
+>      }
+
+context.json:
+>      {
+>        "@context": {
+>          "obi": "https://w3id.org/openbadges#",
+>          "extensions": "https://w3id.org/openbadges/extensions#",
+>          "GradingTableURL": "extensions:GradingTableExtension"
+>        },
+>        "obi:validation": [
+>          {
+>            "obi:validatesType": "extensions:GradingTableExtension",
+>            "obi:validationSchema": "https://w3id.org/openbadges/extensions/extensions:GradingTableExtension/schema.json"
+>          }
+>        ]
+>      }
+
+schema.json:
+>      {
+>        "$schema": "http://json-schema.org/draft-04/schema#",
+>        "title": "Grading Table Extension",
+>        "description": "An extension that allows you to add a single url to a webpage providing the institution Grading Table.",
+>        "type": "object",
+>        "properties": {
+>          "GradingTableURL": {
+>            "type": "string"
+>            "format: "uri"
+>          }
+>        },
+>        "required": ["GradingTableURL"]
+>      }
+
+### extensions:LanguageExtension
+Language of instruction.
+
+Notation: ISO-3166-1 notatie, Java Locale Code: nl_NL
+https://www.freeformatter.com/netherlands-standards-code-snippets.html
+
+_Example: Language: "nl_NL"_
+
+json:
+>      {
+>         "extensions:LanguageExtension": {
+>            "@context":"https://w3id.org/openbadges/extensions/LanguageExtension/context.json",
+>            "type": ["Extension", "extensions:LanguageExtension"],
+>            "Language": "nl_NL"
+>         }
+>      }
+
+context.json:
+>      {
+>        "@context": {
+>          "obi": "https://w3id.org/openbadges#",
+>          "extensions": "https://w3id.org/openbadges/extensions#",
+>          "Language": "extensions:LanguageExtension"
+>        },
+>        "obi:validation": [
+>          {
+>            "obi:validatesType": "extensions:LanguageExtension",
+>            "obi:validationSchema": "https://w3id.org/openbadges/extensions/LanguageExtension/schema.json"
+>          }
+>        ]
+>      }
+
+schema.json:
+>      {
+>        "$schema": "http://json-schema.org/draft-04/schema#",
+>        "title": "Language Extension",
+>        "description": "An extension that allows you to add a single string Language to a badgeclass object that represents the language of instruction.",
+>        "type": "object",
+>        "properties": {
+>          "Language": {
+>            "type": "string"
+>          }
+>        },
+>        "required": ["Language"]
+>      }
+
+### extensions:ECTSExtension
+ECTS: Number of European Credit Transfer and Accumulation System.
+In increments of 0,5 ECTS.
+Minimal 0,5 and maximal 240 ECTS.
+
+_Example: ECTS: 2,5_
+
+json:
+>      {
+>         "extensions:ECTSExtension": {
+>            "@context":"https://w3id.org/openbadges/extensions/ECTSExtension/context.json",
+>            "type": ["Extension", "extensions:ECTSExtension"],
+>            "ECTS": 2,5
+>         }
+>      }
+
+context.json:
+>      {
+>        "@context": {
+>          "obi": "https://w3id.org/openbadges#",
+>          "extensions": "https://w3id.org/openbadges/extensions#",
+>          "ECTS": "extensions:ECTSExtension"
+>        },
+>        "obi:validation": [
+>          {
+>            "obi:validatesType": "extensions:ECTSExtension",
+>            "obi:validationSchema": "https://w3id.org/openbadges/extensions/ECTSExtension/schema.json"
+>          }
+>        ]
+>      }
+
+schema.json:
+>      {
+>        "$schema": "http://json-schema.org/draft-04/schema#",
+>        "title": "ECTS Extension",
+>        "description": "An extension that allows you to add an ECTS - European Credit Transfer and Accumulation System - number to a badgeclass object.",
+>        "type": "object",
+>        "properties": {
+>          "ECTS": {
+>            "type": "number"
+>          }
+>        },
+>        "required": ["ECTS"]
+>      }
+
+### extensions:StudyLoadExtension
+Study load in hours.
+
+Not all institutions use ECTS as information to express the credits that the badgeclass represent. Some express the study load in hours, like the intermediate vocational education (MBO) institutions in the Netherlands.
+This fact is also known as Studiebelastingsuren or SBU in the Netherlands.
+
+_Example: StudyLoadHours: 24_
+
+json:
+>      {
+>         "extensions:StudyLoadExtension": {
+>            "@context":"https://w3id.org/openbadges/extensions/StudyLoadExtension/context.json",
+>            "type": ["Extension", "extensions:StudyLoadExtension"],
+>            "StudyLoadHours": 24
+>         }
+>      }
+
+context.json:
+>      {
+>        "@context": {
+>          "obi": "https://w3id.org/openbadges#",
+>          "extensions": "https://w3id.org/openbadges/extensions#",
+>          "StudyLoadHours": "extensions:StudyLoadExtension"
+>        },
+>        "obi:validation": [
+>          {
+>            "obi:validatesType": "extensions:StudyLoadExtension",
+>            "obi:validationSchema": "https://w3id.org/openbadges/extensions/StudyLoadExtension/schema.json"
+>          }
+>        ]
+>      }
+
+schema.json:
+>      {
+>        "$schema": "http://json-schema.org/draft-04/schema#",
+>        "title": "Study Load in Hours Extension",
+>        "description": "An extension that allows you to add the study load in hours to a badgeclass object.",
+>        "type": "object",
+>        "properties": {
+>          "StudyLoadHours": {
+>            "type": "number"
+>          }
+>        },
+>        "required": ["StudyLoadHours"]
+>      }
+
+
+### extensions:TimeInvestmentExtension
+Time investment in hours.
+
+Where the ECTSExtension and StudyLoadExtension are used for badges that can be earned as part of a formal curriculum. (the formal badges in edubadges), this TimeInvestmentExtension metadata extension can be added to a non-formal badgeclass to indicate the investment in hours that the earner need to invest to be able to earn this badge.
+
+_Example: TimeInvestment: 36_
+
+json:
+>      {
+>         "extensions:TimeInvestmentExtension": {
+>            "@context":"https://w3id.org/openbadges/extensions/TimeInvestmentExtension/context.json",
+>            "type": ["Extension", "extensions:TimeInvestmentExtension"],
+>            "TimeInvestment": 36
+>         }
+>      }
+
+context.json:
+>      {
+>        "@context": {
+>          "obi": "https://w3id.org/openbadges#",
+>          "extensions": "https://w3id.org/openbadges/extensions#",
+>          "TimeInvestment": "extensions:TimeInvestmentExtension"
+>        },
+>        "obi:validation": [
+>          {
+>            "obi:validatesType": "extensions:TimeInvestmentExtension",
+>            "obi:validationSchema": "https://w3id.org/openbadges/extensions/TimeInvestmentExtension/schema.json"
+>          }
+>        ]
+>      }
+
+schema.json:
+>      {
+>        "$schema": "http://json-schema.org/draft-04/schema#",
+>        "title": "Time Investment Extension",
+>        "description": "An extension that allows you to add the time investment, expressed in hours needed to earn that badgeclass object.",
+>        "type": "object",
+>        "properties": {
+>          "TimeInvestment": {
+>            "type": "number"
+>          }
+>        },
+>        "required": ["TimeInvestment"]
+>      }
+
+
+### extensions:EQFExtension
+Information the level of the course according to the International Standard Classification of Education (ISCED).
+In The Netherlands expressed as NLQF. Whole numbers between 1 and 8 only.
+
+See:
+https://ec.europa.eu/eurostat/statistics-explained/index.php/International_Standard_Classification_of_Education_(ISCED)
+
+_Example: 7_
+
+json:
+>      {
+>         "extensions:EQFExtension": {
+>            "@context":"https://w3id.org/openbadges/extensions/EQFExtension/context.json",
+>            "type": ["Extension", "extensions:EQFExtension"],
+>            "EQF": 7
+>         }
+>      }
+
+context.json:
+>      {
+>        "@context": {
+>          "obi": "https://w3id.org/openbadges#",
+>          "extensions": "https://w3id.org/openbadges/extensions#",
+>          "EQF": "extensions:EQFExtension"
+>        },
+>        "obi:validation": [
+>          {
+>            "obi:validatesType": "extensions:EQFExtension",
+>            "obi:validationSchema": "https://w3id.org/openbadges/extensions/EQFExtension/schema.json"
+>          }
+>        ]
+>      }
+
+schema.json:
+>      {
+>        "$schema": "http://json-schema.org/draft-04/schema#",
+>        "title": "EQF Extension",
+>        "description": "An extension that allows you to add a single number EQF to a badgeclass object.",
+>        "type": "object",
+>        "properties": {
+>          "EQF": {
+>            "type": "number"
+>          }
+>        },
+>        "required": ["EQF"]
+>      }
+
+### extensions:LearningOutcomeExtension
+Describes the learning outcome
+
+_Example: Will appreciate the benefits of learning a foreign language._
+
+json:
+>      {
+>         "extensions:LearningOutcomeExtension": {
+>            "@context":"https://w3id.org/openbadges/extensions/LearningOutcomeExtension/context.json",
+>            "type": ["Extension", "extensions:LearningOutcomeExtension"],
+>            "LearningOutcome": "Will appreciate the benefits of learning a foreign language."
+>         }
+>      }
+
+context.json:
+>      {
+>        "@context": {
+>          "obi": "https://w3id.org/openbadges#",
+>          "extensions": "https://w3id.org/openbadges/extensions#",
+>          "LearningOutcome": "extensions:LearningOutcomeExtension"
+>        },
+>        "obi:validation": [
+>          {
+>            "obi:validatesType": "extensions:LearningOutcomeExtension",
+>            "obi:validationSchema": "https://w3id.org/openbadges/extensions/LearningOutcomeExtension/schema.json"
+>          }
+>        ]
+>      }
+
+schema.json:
+>      {
+>        "$schema": "http://json-schema.org/draft-04/schema#",
+>        "title": "LearningOutcome Extension",
+>        "description": "An extension that allows you to add a single string LearningOutcome to a badgeclass object.",
+>        "type": "object",
+>        "properties": {
+>          "LearningOutcome": {
+>            "type": "string"
+>          }
+>        },
+>        "required": ["LearningOutcome"]
+>      }
+
+### extensions:EducationProgramIdentifierExtension
+An identifier that identifies the education program.
+In the Netherlands this is the ISAT code of an education program.
+Het Centraal Register Opleidingen Hoger Onderwijs (CROHO) bevat gegevens van vroegere, actuele en toekomstige opleidingen.
+
+Zie: https://apps.duo.nl/MCROHO/pages/zoeken.jsf
+
+_Example:_
+_Erasmus Universiteit Rotterdam_
+_Opleiding: Algemene Cultuurwetenschappen_
+_ISAT code: 56823_
+
+json:
+>      {
+>         "extensions:EducationProgramIdentifierExtension": {
+>            "@context":"https://w3id.org/openbadges/extensions/EducationProgramIdentifierExtension/context.json",
+>            "type": ["Extension", "extensions:EducationProgramIdentifierExtension"],
+>            "EducationProgramIdentifier": 56823
+>         }
+>      }
+
+context.json:
+>      {
+>        "@context": {
+>          "obi": "https://w3id.org/openbadges#",
+>          "extensions": "https://w3id.org/openbadges/extensions#",
+>          "EducationProgramIdentifier": "extensions:EducationProgramIdentifierExtension"
+>        },
+>        "obi:validation": [
+>          {
+>            "obi:validatesType": "extensions:EducationProgramIdentifierExtension",
+>            "obi:validationSchema": "https://w3id.org/openbadges/extensions/EducationProgramIdentifierExtension/schema.json"
+>          }
+>        ]
+>      }
+
+schema.json:
+>      {
+>        "$schema": "http://json-schema.org/draft-04/schema#",
+>        "title": "Education Program Identifier Extension",
+>        "description": "An extension that allows you to add a single string EducationProgramIdentifier to a badgeclass object.",
+>        "type": "object",
+>        "properties": {
+>          "EducationProgramIdentifier": {
+>            "type": "number"
+>          }
+>        },
+>        "required": ["EducationProgramIdentifier"]
 >      }
 
