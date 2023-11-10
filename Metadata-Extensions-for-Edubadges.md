@@ -68,44 +68,44 @@ schema.json:
 
 ### extensions:InstitutionIdentifierExtension
 An identifier that identifies the institution.
-Example: Institution Identifier for the Hogeschool Rotterdam: 22OJ
+
+_Example: Institution Identifier for the Hogeschool Rotterdam: 22OJ_
 
 json:
-`{`
-   `"extensions:InstitutionIdentifierExtension": {`
-      `"@context":"https://w3id.org/openbadges/extensions/InstitutionIdentifierExtension/context.json",`
-      `"type": ["Extension", "extensions:InstitutionIdentifierExtension"],`
-      `"InstitutionIdentifier": "22OJ"`
-   `}`
-`}`
+>      { 
+>         "extensions:InstitutionIdentifierExtension": {
+>            "@context":"https://w3id.org/openbadges/extensions/InstitutionIdentifierExtension/context.json",
+>            "type": ["Extension", "extensions:InstitutionIdentifierExtension"], 
+>            "InstitutionIdentifier": "22OJ" 
+>         } 
+>      }
 
 context.json:
-`    {`
-      `"@context": {`
-        `"obi": "https://w3id.org/openbadges#",`
-        `"extensions": "https://w3id.org/openbadges/extensions#",`
-        `"InstitutionIdentifier": "extensions:InstitutionIdentifierExtension"`
-      `},`
-      `"obi:validation": [`
-        `{`
-          `"obi:validatesType": "extensions:InstitutionIdentifierExtension",`
-          `"obi:validationSchema": "https://w3id.org/openbadges/extensions/extensions:InstitutionIdentifierExtension/schema.json"`
-        `}`
-      `]`
-    `}`
+>      {
+>        "@context": {
+>          "obi": "https://w3id.org/openbadges#",
+>          "extensions": "https://w3id.org/openbadges/extensions#",
+>          "InstitutionIdentifier": "extensions:InstitutionIdentifierExtension"
+>        },
+>        "obi:validation": [
+>          {
+>            "obi:validatesType": "extensions:InstitutionIdentifierExtension",
+>            "obi:validationSchema": "https://w3id.org/openbadges/extensions/extensions:InstitutionIdentifierExtension/schema.json"
+>          }
+>        ]
+>      }
 
 schema.json:
-`{`
-  `"$schema": "http://json-schema.org/draft-04/schema#",`
-  `"title": "Institution Identifier Extension",`
-  `"description": "An extension that allows you to add a single string InstitutionIdentifier to an issuer object.",`
-  `"type": "object",`
-  `"properties": {`
-    `"InstitutionIdentifier": {`
-      `"type": "string"`
-    `}`
-  `},`
-  `"required": ["InstitutionIdentifier"]`
-`}`
-
+>      {
+>        "$schema": "http://json-schema.org/draft-04/schema#",
+>        "title": "Institution Identifier Extension",
+>        "description": "An extension that allows you to add a single string InstitutionIdentifier to an issuer object.",
+>        "type": "object",
+>        "properties": {
+>          "InstitutionIdentifier": {
+>            "type": "string"
+>          }
+>        },
+>        "required": ["InstitutionIdentifier"]
+>      }
 
