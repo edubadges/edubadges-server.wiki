@@ -6,23 +6,25 @@ These metadata extensions have been implemented in [edubadges](http://edubadges.
 
 ## Metadata extensions for the Issuer
 
-* [[InstitutionNameExtension|extensions:InstitutionNameExtension]] - Name of institution
-* [[InstitutionIdentifierExtension|extensions:InstitutionIdentifierExtension]] - An identifier that identifies the institution
-* [[GradingTableExtension|extensions:GradingTableExtension]] - Reference (URL) to the institution's grading table
+* [InstitutionNameExtension](#Institution-Name-Extension) - Name of institution
+* [InstitutionIdentifierExtension](#Institution-Identifier-Extension) - An identifier that identifies the institution
+* [GradingTableExtension](#Grading-Table-Extension) - Reference (URL) to the institution's grading table
 
 ## Metadata extensions for the Badgeclass
 
-* [[LanguageExtension|extensions:LanguageExtension]] - Language of instruction
-* [[ECTSExtension|extensions:ECTSExtension]] - Number of European Credit Transfer and Accumulation System
-* [[StudyLoadExtension|extensions:StudyLoadExtension]] - Study load in hours (Studiebelastingsuren / SBU in Dutch)
-* [[TimeInvestmentExtension|extensions:TimeInvestmentExtension]] - Time investment in hours
-* [[EQFExtension|extensions:EQFExtension]] - European Qualifications Framework
-* [[LearningOutcomeExtension|extensions:LearningOutcomeExtension]] - Describes the learning outcome
-* [[EducationProgramIdentifierExtension|extensions:EducationProgramIdentifierExtension]] - An identifier that identifies the education program
+* [LanguageExtension](#Language-Extension) - Language of instruction
+* [ECTSExtension](#ECTS-Extension) - Number of European Credit Transfer and Accumulation System
+* [StudyLoadExtension](#Study-Load-Extension) - Study load in hours (Studiebelastingsuren / SBU in Dutch)
+* [TimeInvestmentExtension](#Time-Investment-Extension) - Time investment in hours
+* [EQFExtension](#EQF-Extension) - European Qualifications Framework
+* [LearningOutcomeExtension](#Learning-Outcome-Extension) - Describes the learning outcome
+* [EducationProgramIdentifierExtension](#Education-Program-Identifier-Extension) - An identifier that identifies the education program
 
 ***
 
-### extensions:InstitutionNameExtension
+### Institution Name Extension
+**extensions:InstitutionNameExtension**
+
 Name of institution
 
 _Example: Delft University of Technology_
@@ -67,7 +69,9 @@ schema.json:
 >      }
 
 
-### extensions:InstitutionIdentifierExtension
+### Institution Identifier Extension
+**extensions:InstitutionIdentifierExtension**
+
 An identifier that identifies the institution.
 
 _Example: Institution Identifier for the Hogeschool Rotterdam: 22OJ_
@@ -110,7 +114,9 @@ schema.json:
 >        "required": ["InstitutionIdentifier"]
 >      }
 
-### extensions:GradingTableExtension
+### Grading Table Extension
+**extensions:GradingTableExtension**
+
 Reference (URL) to the institution's grading table.
 
 _Example: https://www.eur.nl/onderwijs/praktische-zaken/afstuderen/ects-grading-table_
@@ -154,7 +160,9 @@ schema.json:
 >        "required": ["GradingTableURL"]
 >      }
 
-### extensions:LanguageExtension
+### Language Extension
+extensions:LanguageExtension
+
 Language of instruction.
 
 Notation: ISO-3166-1 notatie, Java Locale Code: nl_NL
@@ -200,7 +208,9 @@ schema.json:
 >        "required": ["Language"]
 >      }
 
-### extensions:ECTSExtension
+### ECTS Extension
+**extensions:ECTSExtension**
+
 ECTS: Number of European Credit Transfer and Accumulation System.
 In increments of 0,5 ECTS.
 Minimal 0,5 and maximal 240 ECTS.
@@ -245,7 +255,9 @@ schema.json:
 >        "required": ["ECTS"]
 >      }
 
-### extensions:StudyLoadExtension
+### Study Load Extension
+**extensions:StudyLoadExtension**
+
 Study load in hours.
 
 Not all institutions use ECTS as information to express the credits that the badgeclass represent. Some express the study load in hours, like the intermediate vocational education (MBO) institutions in the Netherlands.
@@ -292,7 +304,9 @@ schema.json:
 >      }
 
 
-### extensions:TimeInvestmentExtension
+### Time Investment Extension
+**extensions:TimeInvestmentExtension**
+
 Time investment in hours.
 
 Where the ECTSExtension and StudyLoadExtension are used for badges that can be earned as part of a formal curriculum. (the formal badges in edubadges), this TimeInvestmentExtension metadata extension can be added to a non-formal badgeclass to indicate the investment in hours that the earner need to invest to be able to earn this badge.
@@ -338,7 +352,9 @@ schema.json:
 >      }
 
 
-### extensions:EQFExtension
+### EQF Extension
+**extensions:EQFExtension**
+
 Information the level of the course according to the International Standard Classification of Education (ISCED).
 In The Netherlands expressed as NLQF. Whole numbers between 1 and 8 only.
 
@@ -385,7 +401,9 @@ schema.json:
 >        "required": ["EQF"]
 >      }
 
-### extensions:LearningOutcomeExtension
+### Learning Outcome Extension
+**extensions:LearningOutcomeExtension**
+
 Describes the learning outcome
 
 _Example: Will appreciate the benefits of learning a foreign language._
@@ -428,7 +446,9 @@ schema.json:
 >        "required": ["LearningOutcome"]
 >      }
 
-### extensions:EducationProgramIdentifierExtension
+### Education Program Identifier Extension
+**extensions:EducationProgramIdentifierExtension**
+
 An identifier that identifies the education program.
 In the Netherlands this is the ISAT code of an education program.
 Het Centraal Register Opleidingen Hoger Onderwijs (CROHO) bevat gegevens van vroegere, actuele en toekomstige opleidingen.
