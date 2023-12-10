@@ -1,6 +1,6 @@
-# EduBadges Metadata Extensions
+# EduBadges Metadata Extensions (Open Badges V2)
 
-EduBadges is using an extended set of the [Open Badges Specification](https://www.imsglobal.org/sites/default/files/Badges/OBv2p0Final/index.html#Extensions) to comply with the European Educational standards as agreed upon in the [Bologna Process](https://education.ec.europa.eu/education-levels/higher-education/inclusive-and-connected-higher-education/bologna-process).
+EduBadges is using an extended set of the [Open Badges Specification V2](https://www.imsglobal.org/sites/default/files/Badges/OBv2p0Final/index.html#Extensions) to comply with the European Educational standards as agreed upon in the [Bologna Process](https://education.ec.europa.eu/education-levels/higher-education/inclusive-and-connected-higher-education/bologna-process).
 
 These metadata extensions have been implemented in [Edubadges](http://edubadges.nl/):
 
