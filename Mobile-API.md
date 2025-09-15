@@ -4,7 +4,10 @@ The eduBadges Mobile API is protected with OpenID Connect. For the authorization
 
 When the mobile app is opened then first an `access_token` must be obtained. See https://connect.test.surfconext.nl/oidc/.well-known/openid-configuration for the authorization and token urls. The mobile app must request the `openid` and `edubadges.nl/links` scopes.
 
-See for all mobile API endpoints the Swagger documentation on https://api-test.edubadges.nl/api/schema/swagger-ui/#/mobile.
+See for all mobile API endpoints the Swagger documentation on https://api-test.edubadges.nl/api/schema/swagger-ui/#/mobile. All of the endpoints require the following HTTP headers:
+* `x-requested-with`, value is `mobile`
+* `content`, value is `application/json`
+* `authorization`, value is `bearer: ${access_token}`
 
 ```mermaid
 sequenceDiagram
