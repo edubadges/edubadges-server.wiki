@@ -2,7 +2,9 @@
 
 The eduBadges Mobile API is protected with OpenID Connect. For the authorization of the user we will use the OpenID `authorization_code ` flow. The mobile app must be added as a public Relying Party in SURFconext with the `authorization_code` and `refresh_token` grant types and the correct scope: `edubadges.nl/links`. In order to ensure that the same `eduid` values are used for the mobile app and the eduBadges RP, we must add the metaData field `coin:institution_guid` to both relying parties with the same value. Otherwise the `eduid` values are scoped per RP, resulting in two different users in the eduBadges backend. 
 
-When the mobile app is opened then first an `access_token` must be obtained. See https://connect.test2.surfconext.nl/oidc/.well-known/openid-configuration for the authorization and token urls. The mobile app must request the `openid` and `edubadges.nl/links` scopes.
+When the mobile app is opened then first an `access_token` must be obtained. See https://connect.test.surfconext.nl/oidc/.well-known/openid-configuration for the authorization and token urls. The mobile app must request the `openid` and `edubadges.nl/links` scopes.
+
+See for all mobile API endpoints the Swagger documentation on https://api-test.edubadges.nl/api/schema/swagger-ui/#/mobile.
 
 ```mermaid
 sequenceDiagram
@@ -36,4 +38,3 @@ sequenceDiagram
     MobileApp->>EduBadges: Retry API Request (with new Access Token)
     EduBadges-->>MobileApp: 200 OK (Authorized)
 ```
-See for all possible examples the Swagger API documentation.
