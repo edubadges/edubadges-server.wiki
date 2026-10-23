@@ -343,8 +343,8 @@ context.json
   "@context": {
     "obi": "https://w3id.org/openbadges#",
     "extensions": "https://w3id.org/openbadges/extensions#",
-    "ectsCredit": {
-      "@id": "extensions:ectsCredit",
+    "ECTS": {
+      "@id": "extensions:ECTS",
       "@type": "http://www.w3.org/2001/XMLSchema#decimal"
     }
   },
@@ -440,6 +440,10 @@ schema.json
 
 ### 8: TimeInvestmentExtension
 
+> Description: Time required in hours. Whilst the ECTSExtension and StudyLoadExtension are used for Edubadges issued as part of a formal curriculum, this TimeInvestmentExtension metadata extension can be added to badge classes for extracurricular education to indicate the number of hours the learner must invest in order to obtain this Edubadge.
+
+>> Example: TimeInvestment 36
+
 example.json
 ```
 {
@@ -462,8 +466,8 @@ context.json
   "@context": {
     "obi": "https://w3id.org/openbadges#",
     "extensions": "https://w3id.org/openbadges/extensions#",
-    "timeInvestment": {
-      "@id": "extensions:timeInvestment",
+    "TimeInvestment": {
+      "@id": "extensions:TimeInvestment",
       "@type": "http://www.w3.org/2001/XMLSchema#decimal"
     }
   },
@@ -657,7 +661,7 @@ example.json
       "Extension",
       "extensions:EducationProgramIdentifierExtension"
     ],
-    "EducationProgramIdentifier": 56823J
+    "EducationProgramIdentifier": ["56823J"]
   }
 }
 ```
