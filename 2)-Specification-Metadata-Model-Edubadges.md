@@ -233,7 +233,3 @@ This means that an edubadge remains based on Open Badges, but SURF can record mu
 > The main difference compared to many other edubadge extensions is that GradeAchievedExtension belongs to the Assertion, and not to the BadgeClass.
 >> Example: Assertion for student A: GradeAchieved = 8.5
 
-
-_For a technical implementation, including a JSON-LD context and a JSON Schema of the Edubadges Metadata Model, see:_
-
-[3) Technical implementation of the Edubadges Metadata Model](https://github.com/edubadges/edubadges-server/wiki/3)-Technical-implementation-of-the-Edubadges-Metadata-Model)
