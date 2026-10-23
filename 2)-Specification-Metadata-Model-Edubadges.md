@@ -236,4 +236,4 @@ This means that an edubadge remains based on Open Badges, but SURF can record mu
 
 _For a technical implementation, including a JSON-LD context and a JSON Schema of the Edubadges Metadata Model, see:_
 
-[3) Technical implementation of the Edubadges Metadata Model](https://servicedesk.surf.nl/wiki/spaces/WIKI/pages/347308166/3+Technical+implementation+of+the+Edubadges+metadata+model)
+[3) Technical implementation of the Edubadges Metadata Model](https://github.com/edubadges/edubadges-server/wiki/3)-Technical-implementation-of-the-Edubadges-Metadata-Model)
