@@ -1,5 +1,3 @@
-# 3) Technical implementation of the Edubadges Metadata Model
-
 In the Open Badges standard OB2.x, an extension is described technically using, amongst other things, a JSON-LD context and a JSON Schema. This defines what the additional concept means, what it is called, what data type it has, and how it can be validated. 
 This page contains the technical descriptions of the 17 metadata extensions of the Edubadges Metadata Model. 
 
