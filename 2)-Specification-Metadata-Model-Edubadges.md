@@ -199,7 +199,7 @@ This means that an edubadge remains based on Open Badges, but SURF can record mu
 > There may be multiple options.
 >> Example: Online, On-site
 
-**13) AssesmentTypeExtension** – Type of assessment/evaluation
+**13) AssessmentTypeExtension** – Type of assessment/evaluation
 
 > Indicates the type of assessment or examination that took place before the Edubadge was awarded.
 > Options are: Professional project, Behavioural assessment, Personalised assessment, Development report/reflection report, Portfolio/portfolio assessment, Presentation/oral examination, Report/paper, Written examination.
