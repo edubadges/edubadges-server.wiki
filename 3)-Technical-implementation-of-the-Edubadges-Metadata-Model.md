@@ -11,7 +11,7 @@ This page contains the technical descriptions of the 17 metadata extensions of t
 .  | 10: LearningOutcomeExtension | .
 .  | 11: EducationProgramIdentifierExtension | .
 .  | 12: ParticipationFormExtension | .
-.  | 13: AssesmentTypeExtension | .
+.  | 13: AssessmentTypeExtension | .
 .  | 14: SupervisionTypeExtension | .
 .  | 15: QualityAssuranceExtension | .
 .  | 16: IntegrationOptionsExtension | .
@@ -145,18 +145,17 @@ schema.json
 example.json
 ```
 {
-  "$schema": "http://json-schema.org/draft-04/schema#",
-  "title": "Institution Identifier Extension",
-  "description": "An extension that allows you to add a single string InstitutionIdentifier to an issuer object.",
-  "type": "object",
-  "properties": {
-    "InstitutionIdentifier": {
-      "type": "string"
-    }
-  },
-  "required": [
-    "InstitutionIdentifier"
-  ]
+  "type": "Issuer",
+  "name": "Erasmus School of History, Culture and Communication",
+
+  "extensions:InstitutionIdentifierExtension": {
+    "@context": "https://api.edubadges.nl/extensions/InstitutionIdentifierExtension/context.json",
+    "type": [
+      "Extension",
+      "extensions:InstitutionIdentifierExtension"
+    ],
+    "InstitutionIdentifier": "220J"
+  }
 }
 ```
 context.json
@@ -499,15 +498,15 @@ schema.json
 
 ### 9: EQFExtension
 
-> Description: Volume in ECTS credits/study points. EQF stands for the European Qualifications Framework. This provides information on the level of a course or programme in accordance with the International Standard Classification of Education (ISCED). In the Netherlands, this is expressed as the NLQF.
+> Description: EQF stands for the European Qualifications Framework. This provides information on the level of a course or programme in accordance with the International Standard Classification of Education (ISCED). In the Netherlands, this is expressed as the NLQF.
 
->> Example: NLQF 7
+>> Example: EQF 7
 
 example.json
 ```
 {
   "extensions:EQFExtension": {
-    "@context": "https://api-acc.edubadges.nl/extensions/EQFExtension/context.json",
+    "@context": "https://api.edubadges.nl/extensions/EQFExtension/context.json",
     "type": [
       "Extension",
       "extensions:EQFExtension"
@@ -646,7 +645,7 @@ schema.json
 
 >> Example: Erasmus University Rotterdam
 >> Subject: Cultural Studies
->> ISAT/CROHO code: 56823
+>> ISAT/CROHO code: 56823J
 
 
 example.json
@@ -658,7 +657,7 @@ example.json
       "Extension",
       "extensions:EducationProgramIdentifierExtension"
     ],
-    "EducationProgramIdentifier": 56823
+    "EducationProgramIdentifier": 56823J
   }
 }
 ```
@@ -709,7 +708,7 @@ schema.json
 
 > Description: Format of participation: online, on-site, blended, etc. The format of participation in the learning module for which the Edubadge was issued. There may be more than one option.
 
-> Options are: Blended, Online, On-site or Work Experience.
+> Options are:  Online, Onsite, Blended, Volunteering, Work Experience, Personalized Learning Activities, By Choice Of Participant
 
 >> Example: Online
 
@@ -755,13 +754,13 @@ schema.json
     "FormOfParticipation": {
       "type": "string",
       "enum": [
-        "online",
-        "onsite",
-        "blended",
-        "volunteering",
-        "workExperience",
-        "personalizedLearningActivities",
-        "byChoiceOfParticipant"
+        "Online",
+        "Onsite",
+        "Blended",
+        "Volunteering",
+        "WorkExperience",
+        "PersonalizedLearningActivities",
+        "ByChoiceOfParticipant"
       ],
       "description": "Format of participation in the learning module."
     }
@@ -773,25 +772,25 @@ schema.json
 }
 ```
 
-### 13: AssesmentTypeExtension
+### 13: AssessmentTypeExtension
 
 > Description: Type of assessment/examination. Indicates the type of assessment or evaluation that took place before the Edubadge was awarded.
 > There may be more than one option.
 
-> Options are: Professional project, Behavioural assessment, Personalised assessment, Development report/reflection report, Portfolio/portfolio assessment, Presentation/oral examination, Report/paper, Written examination.
+> Options are: Testing, Application Of Skill, Portfolio, Recognition Of Prior Learning, Personalized Assessment, By Choice Of Participant.
 
->> Example: Written examination
+>> Example: Testing
 
 example.json
 ```
 {
-  "extensions:AssesmentTypeExtension": {
-    "@context": "https://api.edubadges.nl/extensions/AssesmentTypeExtension/context.json",
+  "extensions:AssessmentTypeExtension": {
+    "@context": "https://api.edubadges.nl/extensions/AssessmentTypeExtension/context.json",
     "type": [
       "Extension",
-      "extensions:AssesmentTypeExtension"
+      "extensions:AssessmentTypeExtension"
     ],
-    "AssessmentType": "Tentamen"
+    "AssessmentType": "Testing"
   }
 }
 ```
@@ -802,12 +801,12 @@ context.json
   "@context": {
     "obi": "https://w3id.org/openbadges#",
     "extensions": "https://w3id.org/openbadges/extensions#",
-    "AssessmentType": "extensions:AssesmentTypeExtension"
+    "AssessmentType": "extensions:AssessmentTypeExtension"
   },
   "obi:validation": [
     {
-      "obi:validatesType": "extensions:AssesmentTypeExtension",
-      "obi:validationSchema": "https://api.edubadges.nl/extensions/AssesmentTypeExtension/schema.json"
+      "obi:validatesType": "extensions:AssessmentTypeExtension",
+      "obi:validationSchema": "https://api.edubadges.nl/extensions/AssessmentTypeExtension/schema.json"
     }
   ]
 }
@@ -824,12 +823,12 @@ schema.json
     "AssessmentType": {
       "type": "string",
       "enum": [
-        "testing",
-        "applicationOfSkill",
-        "portfolio",
-        "recognitionOfPriorLearning",
-        "personalizedAssessment",
-        "byChoiceOfParticipant"
+        "Testing",
+        "ApplicationOfSkill",
+        "Portfolio",
+        "RecognitionOfPriorLearning",
+        "PersonalizedAssessment",
+        "ByChoiceOfParticipant"
       ],
       "description": "Type of assessment or evaluation before the Edubadge was awarded."
     }
