@@ -259,33 +259,6 @@ on the Achievement, which links the grading table as an alignment. A grading sch
 }
 ```
 
-## Converter
-
-`tools/ob2_to_ob3.py` converts an Edubadges OB2 Issuer + BadgeClass + Assertion, with v1 or v2 extensions, into an
-unsigned OpenBadgeCredential:
-
-```
-python3 tools/ob2_to_ob3.py issuer.json badgeclass.json assertion.json \
-    [--programme-scheme CROHO|CREBO] [--supervised-id-mode online|onsite] \
-    [--institution-id URI] [--achievement-type MicroCredential] [--lang nl]
-```
-
-v1 data needs two decisions that the data cannot answer: whether bare programme codes are CROHO or CREBO, and
-whether `SupervisedWithIdentityVerification` was online or onsite. The converter stops with an error rather than
-guessing. It warns when it drops a language, a country or a second language of instruction. The result still
-needs a proof (Data Integrity or VC-JWT) before it is issued.
-
-## Validation
-
-- `tools/validate_ob3.py` checks the schema against the examples and 14 negative cases, expands the credentials
-  with the official VC 2.0, OB 3.0.3 and OB3 extensions contexts (no undefined terms; every Edubadges property and
-  enumeration value maps to its `eb:` IRI), and checks that all 17 extensions survive conversion.
-- `tools/validate_jsonld.mjs` runs jsonld.js in safe mode, the mode used for Data Integrity proofs. It checks that
-  both credentials pass, that the Edubadges context coexists with the 1EdTech Assessment extension, and that naming
-  the term `assessmentType` would fail.
-- The official OB3 JSON Schema (`ob_v3p0_achievementcredential_schema.json`) was not available when this was built.
-  Run the examples through the 1EdTech OB3 validator before publishing.
-
 ## Complete example
 
 `examples/ob3/ho-v2-credential.json`, converted from `examples/ob2/ho-v2-*.json`:
