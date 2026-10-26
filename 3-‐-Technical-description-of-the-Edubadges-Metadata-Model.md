@@ -7,14 +7,14 @@ This page contains **version 2** of the technical descriptions of the 17 metadat
 2: InstitutionNameExtension | 6: ECTSExtension |  
 3: InstitutionIdentifierExtension | 7: StudyLoadExtension |  
 4: GradingTableExtension | 8: TimeInvestmentExtension |  
-  | 9: EQFExtension |  
-  | 10: LearningOutcomeExtension |  
-  | 11: EducationProgramIdentifierExtension |  
-  | 12: ParticipationFormExtension |  
-  | 13: AssessmentTypeExtension |  
-  | 14: SupervisionTypeExtension |  
-  | 15: QualityAssuranceExtension |  
-  | 16: IntegrationOptionsExtension |  
+.  | 9: EQFExtension |  
+.  | 10: LearningOutcomeExtension |  
+.  | 11: EducationProgramIdentifierExtension |  
+.  | 12: ParticipationFormExtension |  
+.  | 13: AssessmentTypeExtension |  
+.  | 14: SupervisionTypeExtension |  
+.  | 15: QualityAssuranceExtension |  
+.  | 16: IntegrationOptionsExtension |  
 
 ## What changed in v2
 
