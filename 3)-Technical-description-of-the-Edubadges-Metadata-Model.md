@@ -22,7 +22,9 @@ All extensions on this page follow the same rules:
 
 - **Extension object.** Each extension is added to the Issuer, BadgeClass or Assertion as a property `extensions:<Name>Extension`, whose value is an object with `@context`, `type` (`["Extension", "extensions:<Name>Extension"]`) and the extension's own field(s).
 - **Context.** The context (`context.json`) maps each field to its own IRI in the namespace `https://w3id.org/openbadges/extensions#` (e.g. `CountryCode` → `extensions:CountryCode`), always in the expanded form with `@id` and an explicit `@type`: `xsd:string` for text and enumeration values, `xsd:decimal` or `xsd:integer` for numbers, `@id` for URLs. Fields that can hold several values also have `"@container": "@set"`. The extension *type* has the IRI `extensions:<Name>Extension`; a field never reuses the type IRI.
-- **Schema.** The schema (`schema.json`, JSON Schema draft 2020-12) validates the complete extension object, including `@context` and `type`. Other properties are not allowed.
+- **Schema.** The schema (`schema.json`, JSON Schema draft 2020-12) validates the complete extension object. `@context`, `type` and the extension-specific fields listed in `required` are mandatory. `@context` must equal the exact context URL specified by the schema. `type` must be an array of unique strings containing both `Extension` and the specific `extensions:<Name>Extension` value; their order is not significant. Additional type values are permitted, but additional object properties are not allowed.
+- **Validation discovery.** Each context document includes an `obi:validation` entry explicitly typed as `obi:TypeValidation`, linking `obi:validatesType` to the corresponding `obi:validationSchema`. This metadata is outside `@context`: loading a remote context with a generic JSON-LD processor does not execute JSON Schema validation. The Open Badges validator must explicitly discover these entries, resolve their prefixed names using the context, match the extension type and validate the extension object using a draft 2020-12-capable validator. Enable URI format checking for fields that use `format: "uri"`.
+- **Examples.** The examples show extension objects inside abbreviated Issuer, BadgeClass or Assertion objects. They are not complete, independently valid Open Badges 2.x credentials. Validate the extension object against its extension schema; validate a complete enclosing object separately against the applicable Open Badges requirements.
 - **Enumerations** use PascalCase values (e.g. `Online`, `SupervisedWithIdentityVerification`).
 - **Multiple values** are always expressed as a JSON array, also when only one value is given.
 - **URLs.** Contexts and schemas are published at `https://api.edubadges.nl/extensions/<Name>Extension/context.json` and `.../schema.json`.
@@ -66,7 +68,8 @@ context.json
   "obi:validation": [
     {
       "obi:validatesType": "extensions:InstitutionCountryExtension",
-      "obi:validationSchema": "https://api.edubadges.nl/extensions/InstitutionCountryExtension/schema.json"
+      "obi:validationSchema": "https://api.edubadges.nl/extensions/InstitutionCountryExtension/schema.json",
+      "@type": "obi:TypeValidation"
     }
   ]
 }
@@ -83,16 +86,26 @@ schema.json
   "properties": {
     "@context": {
       "type": "string",
-      "format": "uri"
+      "const": "https://api.edubadges.nl/extensions/InstitutionCountryExtension/context.json"
     },
     "type": {
       "type": "array",
       "items": {
         "type": "string"
       },
-      "contains": {
-        "const": "extensions:InstitutionCountryExtension"
-      }
+      "uniqueItems": true,
+      "allOf": [
+        {
+          "contains": {
+            "const": "Extension"
+          }
+        },
+        {
+          "contains": {
+            "const": "extensions:InstitutionCountryExtension"
+          }
+        }
+      ]
     },
     "CountryCode": {
       "type": "string",
@@ -101,6 +114,8 @@ schema.json
     }
   },
   "required": [
+    "@context",
+    "type",
     "CountryCode"
   ],
   "additionalProperties": false
@@ -144,7 +159,8 @@ context.json
   "obi:validation": [
     {
       "obi:validatesType": "extensions:InstitutionNameExtension",
-      "obi:validationSchema": "https://api.edubadges.nl/extensions/InstitutionNameExtension/schema.json"
+      "obi:validationSchema": "https://api.edubadges.nl/extensions/InstitutionNameExtension/schema.json",
+      "@type": "obi:TypeValidation"
     }
   ]
 }
@@ -161,16 +177,26 @@ schema.json
   "properties": {
     "@context": {
       "type": "string",
-      "format": "uri"
+      "const": "https://api.edubadges.nl/extensions/InstitutionNameExtension/context.json"
     },
     "type": {
       "type": "array",
       "items": {
         "type": "string"
       },
-      "contains": {
-        "const": "extensions:InstitutionNameExtension"
-      }
+      "uniqueItems": true,
+      "allOf": [
+        {
+          "contains": {
+            "const": "Extension"
+          }
+        },
+        {
+          "contains": {
+            "const": "extensions:InstitutionNameExtension"
+          }
+        }
+      ]
     },
     "InstitutionName": {
       "type": "string",
@@ -179,6 +205,8 @@ schema.json
     }
   },
   "required": [
+    "@context",
+    "type",
     "InstitutionName"
   ],
   "additionalProperties": false
@@ -222,7 +250,8 @@ context.json
   "obi:validation": [
     {
       "obi:validatesType": "extensions:InstitutionIdentifierExtension",
-      "obi:validationSchema": "https://api.edubadges.nl/extensions/InstitutionIdentifierExtension/schema.json"
+      "obi:validationSchema": "https://api.edubadges.nl/extensions/InstitutionIdentifierExtension/schema.json",
+      "@type": "obi:TypeValidation"
     }
   ]
 }
@@ -239,16 +268,26 @@ schema.json
   "properties": {
     "@context": {
       "type": "string",
-      "format": "uri"
+      "const": "https://api.edubadges.nl/extensions/InstitutionIdentifierExtension/context.json"
     },
     "type": {
       "type": "array",
       "items": {
         "type": "string"
       },
-      "contains": {
-        "const": "extensions:InstitutionIdentifierExtension"
-      }
+      "uniqueItems": true,
+      "allOf": [
+        {
+          "contains": {
+            "const": "Extension"
+          }
+        },
+        {
+          "contains": {
+            "const": "extensions:InstitutionIdentifierExtension"
+          }
+        }
+      ]
     },
     "InstitutionIdentifier": {
       "type": "string",
@@ -257,6 +296,8 @@ schema.json
     }
   },
   "required": [
+    "@context",
+    "type",
     "InstitutionIdentifier"
   ],
   "additionalProperties": false
@@ -302,7 +343,8 @@ context.json
   "obi:validation": [
     {
       "obi:validatesType": "extensions:GradingTableExtension",
-      "obi:validationSchema": "https://api.edubadges.nl/extensions/GradingTableExtension/schema.json"
+      "obi:validationSchema": "https://api.edubadges.nl/extensions/GradingTableExtension/schema.json",
+      "@type": "obi:TypeValidation"
     }
   ]
 }
@@ -319,16 +361,26 @@ schema.json
   "properties": {
     "@context": {
       "type": "string",
-      "format": "uri"
+      "const": "https://api.edubadges.nl/extensions/GradingTableExtension/context.json"
     },
     "type": {
       "type": "array",
       "items": {
         "type": "string"
       },
-      "contains": {
-        "const": "extensions:GradingTableExtension"
-      }
+      "uniqueItems": true,
+      "allOf": [
+        {
+          "contains": {
+            "const": "Extension"
+          }
+        },
+        {
+          "contains": {
+            "const": "extensions:GradingTableExtension"
+          }
+        }
+      ]
     },
     "GradingTableURL": {
       "type": "string",
@@ -337,6 +389,8 @@ schema.json
     }
   },
   "required": [
+    "@context",
+    "type",
     "GradingTableURL"
   ],
   "additionalProperties": false
@@ -381,7 +435,8 @@ context.json
   "obi:validation": [
     {
       "obi:validatesType": "extensions:LanguageExtension",
-      "obi:validationSchema": "https://api.edubadges.nl/extensions/LanguageExtension/schema.json"
+      "obi:validationSchema": "https://api.edubadges.nl/extensions/LanguageExtension/schema.json",
+      "@type": "obi:TypeValidation"
     }
   ]
 }
@@ -398,16 +453,26 @@ schema.json
   "properties": {
     "@context": {
       "type": "string",
-      "format": "uri"
+      "const": "https://api.edubadges.nl/extensions/LanguageExtension/context.json"
     },
     "type": {
       "type": "array",
       "items": {
         "type": "string"
       },
-      "contains": {
-        "const": "extensions:LanguageExtension"
-      }
+      "uniqueItems": true,
+      "allOf": [
+        {
+          "contains": {
+            "const": "Extension"
+          }
+        },
+        {
+          "contains": {
+            "const": "extensions:LanguageExtension"
+          }
+        }
+      ]
     },
     "Language": {
       "type": "string",
@@ -416,6 +481,8 @@ schema.json
     }
   },
   "required": [
+    "@context",
+    "type",
     "Language"
   ],
   "additionalProperties": false
@@ -461,7 +528,8 @@ context.json
   "obi:validation": [
     {
       "obi:validatesType": "extensions:ECTSExtension",
-      "obi:validationSchema": "https://api.edubadges.nl/extensions/ECTSExtension/schema.json"
+      "obi:validationSchema": "https://api.edubadges.nl/extensions/ECTSExtension/schema.json",
+      "@type": "obi:TypeValidation"
     }
   ]
 }
@@ -478,16 +546,26 @@ schema.json
   "properties": {
     "@context": {
       "type": "string",
-      "format": "uri"
+      "const": "https://api.edubadges.nl/extensions/ECTSExtension/context.json"
     },
     "type": {
       "type": "array",
       "items": {
         "type": "string"
       },
-      "contains": {
-        "const": "extensions:ECTSExtension"
-      }
+      "uniqueItems": true,
+      "allOf": [
+        {
+          "contains": {
+            "const": "Extension"
+          }
+        },
+        {
+          "contains": {
+            "const": "extensions:ECTSExtension"
+          }
+        }
+      ]
     },
     "ECTS": {
       "type": "number",
@@ -498,6 +576,8 @@ schema.json
     }
   },
   "required": [
+    "@context",
+    "type",
     "ECTS"
   ],
   "additionalProperties": false
@@ -541,7 +621,8 @@ context.json
   "obi:validation": [
     {
       "obi:validatesType": "extensions:StudyLoadExtension",
-      "obi:validationSchema": "https://api.edubadges.nl/extensions/StudyLoadExtension/schema.json"
+      "obi:validationSchema": "https://api.edubadges.nl/extensions/StudyLoadExtension/schema.json",
+      "@type": "obi:TypeValidation"
     }
   ]
 }
@@ -558,16 +639,26 @@ schema.json
   "properties": {
     "@context": {
       "type": "string",
-      "format": "uri"
+      "const": "https://api.edubadges.nl/extensions/StudyLoadExtension/context.json"
     },
     "type": {
       "type": "array",
       "items": {
         "type": "string"
       },
-      "contains": {
-        "const": "extensions:StudyLoadExtension"
-      }
+      "uniqueItems": true,
+      "allOf": [
+        {
+          "contains": {
+            "const": "Extension"
+          }
+        },
+        {
+          "contains": {
+            "const": "extensions:StudyLoadExtension"
+          }
+        }
+      ]
     },
     "StudyLoad": {
       "type": "number",
@@ -576,6 +667,8 @@ schema.json
     }
   },
   "required": [
+    "@context",
+    "type",
     "StudyLoad"
   ],
   "additionalProperties": false
@@ -619,7 +712,8 @@ context.json
   "obi:validation": [
     {
       "obi:validatesType": "extensions:TimeInvestmentExtension",
-      "obi:validationSchema": "https://api.edubadges.nl/extensions/TimeInvestmentExtension/schema.json"
+      "obi:validationSchema": "https://api.edubadges.nl/extensions/TimeInvestmentExtension/schema.json",
+      "@type": "obi:TypeValidation"
     }
   ]
 }
@@ -636,16 +730,26 @@ schema.json
   "properties": {
     "@context": {
       "type": "string",
-      "format": "uri"
+      "const": "https://api.edubadges.nl/extensions/TimeInvestmentExtension/context.json"
     },
     "type": {
       "type": "array",
       "items": {
         "type": "string"
       },
-      "contains": {
-        "const": "extensions:TimeInvestmentExtension"
-      }
+      "uniqueItems": true,
+      "allOf": [
+        {
+          "contains": {
+            "const": "Extension"
+          }
+        },
+        {
+          "contains": {
+            "const": "extensions:TimeInvestmentExtension"
+          }
+        }
+      ]
     },
     "TimeInvestment": {
       "type": "number",
@@ -654,6 +758,8 @@ schema.json
     }
   },
   "required": [
+    "@context",
+    "type",
     "TimeInvestment"
   ],
   "additionalProperties": false
@@ -699,7 +805,8 @@ context.json
   "obi:validation": [
     {
       "obi:validatesType": "extensions:EQFExtension",
-      "obi:validationSchema": "https://api.edubadges.nl/extensions/EQFExtension/schema.json"
+      "obi:validationSchema": "https://api.edubadges.nl/extensions/EQFExtension/schema.json",
+      "@type": "obi:TypeValidation"
     }
   ]
 }
@@ -716,16 +823,26 @@ schema.json
   "properties": {
     "@context": {
       "type": "string",
-      "format": "uri"
+      "const": "https://api.edubadges.nl/extensions/EQFExtension/context.json"
     },
     "type": {
       "type": "array",
       "items": {
         "type": "string"
       },
-      "contains": {
-        "const": "extensions:EQFExtension"
-      }
+      "uniqueItems": true,
+      "allOf": [
+        {
+          "contains": {
+            "const": "Extension"
+          }
+        },
+        {
+          "contains": {
+            "const": "extensions:EQFExtension"
+          }
+        }
+      ]
     },
     "EQF": {
       "type": "integer",
@@ -735,6 +852,8 @@ schema.json
     }
   },
   "required": [
+    "@context",
+    "type",
     "EQF"
   ],
   "additionalProperties": false
@@ -786,7 +905,8 @@ context.json
   "obi:validation": [
     {
       "obi:validatesType": "extensions:LearningOutcomeExtension",
-      "obi:validationSchema": "https://api.edubadges.nl/extensions/LearningOutcomeExtension/schema.json"
+      "obi:validationSchema": "https://api.edubadges.nl/extensions/LearningOutcomeExtension/schema.json",
+      "@type": "obi:TypeValidation"
     }
   ]
 }
@@ -803,16 +923,26 @@ schema.json
   "properties": {
     "@context": {
       "type": "string",
-      "format": "uri"
+      "const": "https://api.edubadges.nl/extensions/LearningOutcomeExtension/context.json"
     },
     "type": {
       "type": "array",
       "items": {
         "type": "string"
       },
-      "contains": {
-        "const": "extensions:LearningOutcomeExtension"
-      }
+      "uniqueItems": true,
+      "allOf": [
+        {
+          "contains": {
+            "const": "Extension"
+          }
+        },
+        {
+          "contains": {
+            "const": "extensions:LearningOutcomeExtension"
+          }
+        }
+      ]
     },
     "LearningOutcome": {
       "type": "array",
@@ -826,6 +956,8 @@ schema.json
     }
   },
   "required": [
+    "@context",
+    "type",
     "LearningOutcome"
   ],
   "additionalProperties": false
@@ -874,7 +1006,8 @@ context.json
   "obi:validation": [
     {
       "obi:validatesType": "extensions:EducationProgramIdentifierExtension",
-      "obi:validationSchema": "https://api.edubadges.nl/extensions/EducationProgramIdentifierExtension/schema.json"
+      "obi:validationSchema": "https://api.edubadges.nl/extensions/EducationProgramIdentifierExtension/schema.json",
+      "@type": "obi:TypeValidation"
     }
   ]
 }
@@ -891,16 +1024,26 @@ schema.json
   "properties": {
     "@context": {
       "type": "string",
-      "format": "uri"
+      "const": "https://api.edubadges.nl/extensions/EducationProgramIdentifierExtension/context.json"
     },
     "type": {
       "type": "array",
       "items": {
         "type": "string"
       },
-      "contains": {
-        "const": "extensions:EducationProgramIdentifierExtension"
-      }
+      "uniqueItems": true,
+      "allOf": [
+        {
+          "contains": {
+            "const": "Extension"
+          }
+        },
+        {
+          "contains": {
+            "const": "extensions:EducationProgramIdentifierExtension"
+          }
+        }
+      ]
     },
     "EducationProgramIdentifier": {
       "type": "array",
@@ -914,6 +1057,8 @@ schema.json
     }
   },
   "required": [
+    "@context",
+    "type",
     "EducationProgramIdentifier"
   ],
   "additionalProperties": false
@@ -963,7 +1108,8 @@ context.json
   "obi:validation": [
     {
       "obi:validatesType": "extensions:ParticipationFormExtension",
-      "obi:validationSchema": "https://api.edubadges.nl/extensions/ParticipationFormExtension/schema.json"
+      "obi:validationSchema": "https://api.edubadges.nl/extensions/ParticipationFormExtension/schema.json",
+      "@type": "obi:TypeValidation"
     }
   ]
 }
@@ -980,16 +1126,26 @@ schema.json
   "properties": {
     "@context": {
       "type": "string",
-      "format": "uri"
+      "const": "https://api.edubadges.nl/extensions/ParticipationFormExtension/context.json"
     },
     "type": {
       "type": "array",
       "items": {
         "type": "string"
       },
-      "contains": {
-        "const": "extensions:ParticipationFormExtension"
-      }
+      "uniqueItems": true,
+      "allOf": [
+        {
+          "contains": {
+            "const": "Extension"
+          }
+        },
+        {
+          "contains": {
+            "const": "extensions:ParticipationFormExtension"
+          }
+        }
+      ]
     },
     "FormOfParticipation": {
       "type": "array",
@@ -1011,6 +1167,8 @@ schema.json
     }
   },
   "required": [
+    "@context",
+    "type",
     "FormOfParticipation"
   ],
   "additionalProperties": false
@@ -1059,7 +1217,8 @@ context.json
   "obi:validation": [
     {
       "obi:validatesType": "extensions:AssessmentTypeExtension",
-      "obi:validationSchema": "https://api.edubadges.nl/extensions/AssessmentTypeExtension/schema.json"
+      "obi:validationSchema": "https://api.edubadges.nl/extensions/AssessmentTypeExtension/schema.json",
+      "@type": "obi:TypeValidation"
     }
   ]
 }
@@ -1076,16 +1235,26 @@ schema.json
   "properties": {
     "@context": {
       "type": "string",
-      "format": "uri"
+      "const": "https://api.edubadges.nl/extensions/AssessmentTypeExtension/context.json"
     },
     "type": {
       "type": "array",
       "items": {
         "type": "string"
       },
-      "contains": {
-        "const": "extensions:AssessmentTypeExtension"
-      }
+      "uniqueItems": true,
+      "allOf": [
+        {
+          "contains": {
+            "const": "Extension"
+          }
+        },
+        {
+          "contains": {
+            "const": "extensions:AssessmentTypeExtension"
+          }
+        }
+      ]
     },
     "AssessmentType": {
       "type": "array",
@@ -1106,6 +1275,8 @@ schema.json
     }
   },
   "required": [
+    "@context",
+    "type",
     "AssessmentType"
   ],
   "additionalProperties": false
@@ -1151,7 +1322,8 @@ context.json
   "obi:validation": [
     {
       "obi:validatesType": "extensions:SupervisionTypeExtension",
-      "obi:validationSchema": "https://api.edubadges.nl/extensions/SupervisionTypeExtension/schema.json"
+      "obi:validationSchema": "https://api.edubadges.nl/extensions/SupervisionTypeExtension/schema.json",
+      "@type": "obi:TypeValidation"
     }
   ]
 }
@@ -1168,16 +1340,26 @@ schema.json
   "properties": {
     "@context": {
       "type": "string",
-      "format": "uri"
+      "const": "https://api.edubadges.nl/extensions/SupervisionTypeExtension/context.json"
     },
     "type": {
       "type": "array",
       "items": {
         "type": "string"
       },
-      "contains": {
-        "const": "extensions:SupervisionTypeExtension"
-      }
+      "uniqueItems": true,
+      "allOf": [
+        {
+          "contains": {
+            "const": "Extension"
+          }
+        },
+        {
+          "contains": {
+            "const": "extensions:SupervisionTypeExtension"
+          }
+        }
+      ]
     },
     "SupervisionType": {
       "type": "string",
@@ -1191,6 +1373,8 @@ schema.json
     }
   },
   "required": [
+    "@context",
+    "type",
     "SupervisionType"
   ],
   "additionalProperties": false
@@ -1246,7 +1430,8 @@ context.json
   "obi:validation": [
     {
       "obi:validatesType": "extensions:QualityAssuranceExtension",
-      "obi:validationSchema": "https://api.edubadges.nl/extensions/QualityAssuranceExtension/schema.json"
+      "obi:validationSchema": "https://api.edubadges.nl/extensions/QualityAssuranceExtension/schema.json",
+      "@type": "obi:TypeValidation"
     }
   ]
 }
@@ -1263,16 +1448,26 @@ schema.json
   "properties": {
     "@context": {
       "type": "string",
-      "format": "uri"
+      "const": "https://api.edubadges.nl/extensions/QualityAssuranceExtension/context.json"
     },
     "type": {
       "type": "array",
       "items": {
         "type": "string"
       },
-      "contains": {
-        "const": "extensions:QualityAssuranceExtension"
-      }
+      "uniqueItems": true,
+      "allOf": [
+        {
+          "contains": {
+            "const": "Extension"
+          }
+        },
+        {
+          "contains": {
+            "const": "extensions:QualityAssuranceExtension"
+          }
+        }
+      ]
     },
     "QualityAssuranceName": {
       "type": "string",
@@ -1291,6 +1486,8 @@ schema.json
     }
   },
   "required": [
+    "@context",
+    "type",
     "QualityAssuranceName",
     "QualityAssuranceUrl",
     "QualityAssuranceDescription"
@@ -1339,7 +1536,8 @@ context.json
   "obi:validation": [
     {
       "obi:validatesType": "extensions:IntegrationOptionsExtension",
-      "obi:validationSchema": "https://api.edubadges.nl/extensions/IntegrationOptionsExtension/schema.json"
+      "obi:validationSchema": "https://api.edubadges.nl/extensions/IntegrationOptionsExtension/schema.json",
+      "@type": "obi:TypeValidation"
     }
   ]
 }
@@ -1356,16 +1554,26 @@ schema.json
   "properties": {
     "@context": {
       "type": "string",
-      "format": "uri"
+      "const": "https://api.edubadges.nl/extensions/IntegrationOptionsExtension/context.json"
     },
     "type": {
       "type": "array",
       "items": {
         "type": "string"
       },
-      "contains": {
-        "const": "extensions:IntegrationOptionsExtension"
-      }
+      "uniqueItems": true,
+      "allOf": [
+        {
+          "contains": {
+            "const": "Extension"
+          }
+        },
+        {
+          "contains": {
+            "const": "extensions:IntegrationOptionsExtension"
+          }
+        }
+      ]
     },
     "IntegrationOption": {
       "type": "string",
@@ -1377,6 +1585,8 @@ schema.json
     }
   },
   "required": [
+    "@context",
+    "type",
     "IntegrationOption"
   ],
   "additionalProperties": false
@@ -1420,7 +1630,8 @@ context.json
   "obi:validation": [
     {
       "obi:validatesType": "extensions:GradeAchievedExtension",
-      "obi:validationSchema": "https://api.edubadges.nl/extensions/GradeAchievedExtension/schema.json"
+      "obi:validationSchema": "https://api.edubadges.nl/extensions/GradeAchievedExtension/schema.json",
+      "@type": "obi:TypeValidation"
     }
   ]
 }
@@ -1437,16 +1648,26 @@ schema.json
   "properties": {
     "@context": {
       "type": "string",
-      "format": "uri"
+      "const": "https://api.edubadges.nl/extensions/GradeAchievedExtension/context.json"
     },
     "type": {
       "type": "array",
       "items": {
         "type": "string"
       },
-      "contains": {
-        "const": "extensions:GradeAchievedExtension"
-      }
+      "uniqueItems": true,
+      "allOf": [
+        {
+          "contains": {
+            "const": "Extension"
+          }
+        },
+        {
+          "contains": {
+            "const": "extensions:GradeAchievedExtension"
+          }
+        }
+      ]
     },
     "GradeAchieved": {
       "type": "string",
@@ -1455,6 +1676,8 @@ schema.json
     }
   },
   "required": [
+    "@context",
+    "type",
     "GradeAchieved"
   ],
   "additionalProperties": false
