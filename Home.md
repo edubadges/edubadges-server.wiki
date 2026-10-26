@@ -1,6 +1,6 @@
 # Edubadges server wiki
 
-This wiki documents the **Edubadges Metadata Model** and the **APIs** of [Edubadges](https://www.surf.nl/diensten/edubadges), SURF's service for issuing digital credentials (edubadges) in Dutch vocational and higher education (MBO, HBO and WO). It is written for:
+This wiki documents the **Edubadges Metadata Model** and the **APIs** of [Edubadges](https://www.surf.nl/en/services/flexible-education/edubadges), SURF's service for issuing digital credentials (edubadges) in Dutch vocational and higher education (MBO, HBO and WO). It is written for:
 
 - people at institutions who design badges or microcredentials;
 - developers who build systems that issue, store or verify edubadges;
