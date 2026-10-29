@@ -1,3 +1,5 @@
+> This page describes **version 2** of the Edubadges Metadata Model. Status and history: [Versions and Changelog](Versions-and-Changelog).
+
 In Open Badges 2.x (OB2), an extension is described technically by, amongst other things, a JSON-LD context and a JSON Schema. Together these define what the additional concept means, what it is called, which data type it has and how it is validated.
 This page contains **version 2** of the technical descriptions of the 17 metadata extensions of the Edubadges Metadata Model. Version 1 remains published, unchanged, at its original URLs; badges issued with v1 stay valid against v1.
 

@@ -16,6 +16,8 @@ Open Badges is a generic, global standard and leaves out the concepts European e
 
 The model is maintained by SURF together with a Metadata Steering Group with members from MBO, HBO and WO. It is also evolving: the wiki describes how the same metadata will be expressed in **Open Badges 3.0**, which is built on W3C Verifiable Credentials. That is the direction of eduCredentials, the planned successor to Edubadges.
 
+**Current version:** metadata model **v2** (Open Badges 2.1). See [Versions and Changelog](https://github.com/edubadges/edubadges-server/wiki/Versions-and-Changelog) for status and history.
+
 ## Pages
 
 Page | What you will find | Read it if you…
@@ -24,6 +26,9 @@ Page | What you will find | Read it if you…
 [2 – Specification Metadata Model Edubadges](https://github.com/edubadges/edubadges-server/wiki/2-%E2%80%90-Specification-Metadata-Model-Edubadges) | The Issuer → BadgeClass → Assertion model, how Open Badges extensions work, and each of the 17 extensions explained with examples. | design badges or need to know what each field means
 [3 – Technical description of the Edubadges Metadata Model](https://github.com/edubadges/edubadges-server/wiki/3-%E2%80%90-Technical-description-of-the-Edubadges-Metadata-Model) | For each extension, the JSON-LD context, the JSON Schema and an example (version 2), plus conventions and how to migrate v1 data. | implement or validate the extensions in software
 [Edubadges Metadata Model OB3](https://github.com/edubadges/edubadges-server/wiki/Edubadges-Metadata-Model-OB3) | How the 17 extensions map onto Open Badges 3.0: native OB3 fields where they exist, one Edubadges OB3 extension for the rest, with the context, the schema and a complete example credential. | work on the move to Open Badges 3.0 / Verifiable Credentials
+| [Versions and Changelog](https://github.com/edubadges/edubadges-server/wiki/Versions-and-Changelog) | Which version of the metadata model is current, which are still supported, the versioning and deprecation rules, and a changelog. | need to know which version to implement or whether existing badges stay valid |
+| [Roadmap and Maintenance](https://github.com/edubadges/edubadges-server/wiki/Roadmap-and-Maintenance) | Who maintains the model, how changes are decided by the Metadata Steering Group, and what is planned (OB3, ELM, eduCredentials). | want to know where the model is heading or how decisions are made |
+| [Contributing](https://github.com/edubadges/edubadges-server/wiki/Contributing) | How to contribute code, report errors or security issues, and propose changes to the metadata model. | want to contribute or propose a change |
 [API](https://github.com/edubadges/edubadges-server/wiki/API) | The external API that student information systems (SIS) use to award edubadges directly, secured with OpenID Connect. | connect an institution's system to Edubadges
 [Mobile API](https://github.com/edubadges/edubadges-server/wiki/Mobile-API) | Authentication and use of the API for the Edubadges mobile app (authorization code flow, SURFconext configuration). | build or configure the mobile app
 

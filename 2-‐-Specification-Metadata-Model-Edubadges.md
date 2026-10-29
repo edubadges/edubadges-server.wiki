@@ -1,3 +1,5 @@
+> This page describes **version 2** of the Edubadges Metadata Model. Status and history: [Versions and Changelog](Versions-and-Changelog).
+
 The Edubadges Metadata Model specification is a practical implementation of the metadata schema for the <a href="https://www.surf.nl/diensten/edubadges">SURF Edubadges service</a>. The mapping document describes which data (metadata) are used and recorded by the Edubadges service, and sets out the data format, semantics and syntax of the concepts ‘Issuer’, ‘BadgeClass’ and ‘Assertion’.</p><h1>Edubadges terms</h1><p>Within the <strong>Open Badges standard</strong> and the SURF <strong>Edubadges</strong> service, <strong>Issuer</strong> → <strong>Badge Class</strong> → <strong>Assertion</strong> are the three key building blocks.</p>
 
 **Term** | **Brief explanation** | **Example**
