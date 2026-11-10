@@ -4,13 +4,13 @@ This page states which version of the Edubadges Metadata Model is current, which
 
 ## Current status
 
-| Version | Based on | Status | Use for new badges? | Verifiable? | Specification |
+| Version | Based on | Status | Use for new edubadges? | Verifiable? | Specification |
 |---|---|---|---|---|---|
-| **v1** | Open Badges 2.1 | Frozen | No, after [TBD: date] | Yes, indefinitely | [TBD: link to archived v1 page or wiki revision] |
-| **v2** | Open Badges 2.1 | **Current** (published [TBD: date]) | Yes | Yes | [3 – Technical description](3-‐-Technical-description-of-the-Edubadges-Metadata-Model) |
+| **v1** | Open Badges 2.1 | Frozen | No | Yes |  |
+| **v2** | Open Badges 2.1 | **Current**  | **Yes** | Yes | [3 – Technical description](3-‐-Technical-description-of-the-Edubadges-Metadata-Model) |
 | **OB3 profile** | Open Badges 3.0 / VC 2.0 | Draft | Not yet | — | [Edubadges Metadata Model OB3](Edubadges-Metadata-Model-OB3) |
 
-> **Edubadges server support.** v2 metadata is issued by Edubadges server from release [TBD: version]. Before that release the server issues v1. Check the server [CHANGELOG](https://github.com/edubadges/edubadges-server/blob/develop/CHANGELOG.md) for the exact version.
+> **Edubadges server support.** v2 metadata is issued by Edubadges server from release [7.0.0] - 2024-08-14. Before that release the server issues v1. Check the server [CHANGELOG](https://github.com/edubadges/edubadges-server/blob/develop/CHANGELOG.md) for the exact version.
 
 ## How versions work
 
@@ -19,7 +19,7 @@ The model has two levels of versioning:
 - **Model version** (v1, v2, …): the complete set of 17 extensions as published together. Pages 2 and 3 of this wiki always describe the current model version.
 - **Extension version**: each extension has its own context and schema at an immutable URL:
   `https://api.edubadges.nl/extensions/<Name>Extension/v<N>/context.json` and `…/v<N>/schema.json`.
-  A badge always records the exact URL it was issued with, so it can be validated against that version forever.
+  An edubadge always records the exact URL it was issued with, so it can be validated against that version forever.
 
 ### Rules
 
@@ -31,19 +31,20 @@ The model has two levels of versioning:
 
 ## Deprecation policy
 
-- A new model version is announced at least [TBD: e.g. 6 months] before the previous version stops being used for new badges.
+- A new model version is announced at least 6 months before the previous version stops being used for new edubadges.
 - During that period both versions are accepted by Edubadges for issuing; after it, only the new one.
-- Badges already issued are **never** reissued or invalidated because of a model version change.
+- Edubadges already issued are **never** reissued or invalidated because of a model version change.
 - Migration guidance is published with each new version (see [Migrating v1 data to v2](3-‐-Technical-description-of-the-Edubadges-Metadata-Model#migrating-v1-data-to-v2)).
 
 ## Changelog
 
 Format: newest first. Types: **Added**, **Changed**, **Deprecated**, **Removed**, **Fixed**, **Editorial**.
 
-### [Unreleased]
-- *Editorial:* added pages Contributing, Versions and Changelog, Roadmap and Maintenance.
+### v3 - Unreleased
+- New single Metadata extension to support Open Badges V3.(*Draft*) 
+`https://github.com/edubadges/edubadges-server/wiki/Edubadges-Metadata-Model-OB3`
 
-### v2 — [TBD: date]
+### v2
 - **Changed:** property names to camelCase, types and values to PascalCase.
 - **Changed:** field and enumeration IRIs moved to the Edubadges namespace `https://w3id.org/edubadges/terms#` (`eb`).
 - **Changed:** versioned, immutable URLs (`…/v2/context.json`, `…/v2/schema.json`).
@@ -55,10 +56,10 @@ Format: newest first. Types: **Added**, **Changed**, **Deprecated**, **Removed**
 - **Changed:** `SupervisedWithIdentityVerification` split into Online and Onsite variants.
 - Full field-by-field list: [What changed in v2](3-‐-Technical-description-of-the-Edubadges-Metadata-Model#what-changed-in-v2).
 
-### v1.1 — [TBD: date]
+### v1.1
 - **Added:** seven extensions for the EU Council Recommendation on micro-credentials (2022): ParticipationForm, AssessmentType, SupervisionType, QualityAssurance, IntegrationOptions, [TBD: confirm the remaining two].
 
-### v1.0 — [TBD: date]
+### v1.0
 - **Added:** the original ten extensions.
 
 > If v1 and its later additions were never formally split into v1.0 and v1.1, list them under v1 and state the dates on which extensions were added.

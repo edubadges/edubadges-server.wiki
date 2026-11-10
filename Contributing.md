@@ -42,9 +42,9 @@ What happens next is described in [Roadmap and Maintenance → Change process](R
 
 ## Security
 
-Do not report vulnerabilities in public issues. Send them to [TBD: security contact, e.g. a SURF CERT or edubadges security address] with steps to reproduce. You will receive an acknowledgement within [TBD] working days.
+Do not report vulnerabilities in public issues. Send them to support@edubadges.nl with steps to reproduce. You will receive an acknowledgement within 5 working days.
 
 ## Questions and contact
 
-- General questions: open a [GitHub Discussion](https://github.com/edubadges/edubadges-server/discussions) [TBD: enable Discussions] or an issue with label `question`.
-- Institutions using the service: [TBD: SURF servicedesk / support address].
+- General questions: open a [GitHub Discussion](https://github.com/edubadges/edubadges-server/discussions)  or an issue with label `question`.
+- Institutions using the service: support@edubadges.nl.
