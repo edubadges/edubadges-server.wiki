@@ -12,7 +12,7 @@ This wiki documents the **Edubadges Metadata Model** and the **APIs** of [Edubad
 | Metadata model | v1 and v2 | v3 (draft) |
 | Specification | Pages 1, 2 and 3 | [OB3 page](eduCredentials-Metadata-Model-OB3) |
 
-In this wiki, **Edubadges** means the current service and its OB 2.1 model. **eduCredentials** means the next version. The name is also used for what is issued: the current service issues *edubadges*, the next version issues *eduCredentials*.
+In this wiki, **Edubadges** means the current service and its OB 2.1 model. **eduCredentials** means the next version. The name is also used for what is issued: the current service issues *edubadges*, the next version issues *eduCredentials*. See [Terminology](Terminology) for the difference with terms such as Open Badge, digital credential and microcredential.
 
 The wiki is written for:
 
@@ -36,6 +36,7 @@ The model is maintained by SURF together with a Metadata Steering Group with mem
 
 Page | What you will find | Read it if you…
 -- | -- | --
+[Terminology](https://github.com/edubadges/edubadges-server/wiki/Terminology) | The difference between a digital badge, Open Badge, credential, digital credential, microcredential, macrocredential, edubadge and eduCredential, with examples. | are new to the subject or write about it
 [1 – Metadata Model Edubadges](https://github.com/edubadges/edubadges-server/wiki/1-%E2%80%90-Metadata-Model-Edubadges) | Background: purpose of the model, relation to Open Badges, HORA/MORA and HOVI, use in Dutch education, current developments (OB3, microcredentials, DC4EU, eduWallet, eduCredentials) and the Metadata Steering Group. | want to understand why the model exists and where it is heading
 [2 – Specification Metadata Model Edubadges](https://github.com/edubadges/edubadges-server/wiki/2-%E2%80%90-Specification-Metadata-Model-Edubadges) | The Issuer → BadgeClass → Assertion model, how Open Badges extensions work, and each of the 17 extensions explained with examples. | design badges or need to know what each field means
 [3 – Technical description of the Edubadges Metadata Model](https://github.com/edubadges/edubadges-server/wiki/3-%E2%80%90-Technical-description-of-the-Edubadges-Metadata-Model) | For each extension, the JSON-LD context, the JSON Schema and an example (version 2), plus conventions and how to migrate v1 data. | implement or validate the extensions in software
