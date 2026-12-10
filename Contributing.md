@@ -28,6 +28,8 @@ The steps below apply to the Edubadges repositories. For eduCredentials, follow 
 
 ## Proposing a change to the metadata model
 
+**Licence.** By proposing a change you agree that your contribution is released under the [licences of the metadata model](Home#licence): CC BY-SA 4.0 for text and CC0 1.0 for JSON-LD contexts, JSON Schemas and examples.
+
 Changes to the metadata model affect every institution that issues edubadges or eduCredentials, and every system that reads them, so they go through the [Metadata Steering Group](1-‐-Metadata-Model-Edubadges#metadata-steering-group) rather than straight into code.
 
 **Who can propose?** Anyone. Proposals backed by an institution or a sector programme (e.g. the Npuls microcredentials programme) carry more weight, but are not required.

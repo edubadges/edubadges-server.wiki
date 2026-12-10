@@ -50,3 +50,29 @@ Page | What you will find | Read it if you…
 [Mobile API](https://github.com/edubadges/edubadges-server/wiki/Mobile-API) | Authentication and use of the API for the Edubadges mobile app (authorization code flow, SURFconext configuration). | build or configure the mobile app
 
 **Suggested reading order:** start with page 1 for context, then page 2 for the meaning of the metadata. Use page 3 or the OB3 page for implementation. The two API pages are independent of the metadata pages.
+
+## Licence
+
+The metadata model is published by SURF under open licences, so that anyone can use it freely. There are two licences, depending on the type of material:
+
+| Material | Licence |
+|---|---|
+| Documentation: the text, tables and diagrams on these wiki pages | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
+| Machine-readable files: JSON-LD contexts, JSON Schemas and example credentials, also when they are shown on a wiki page | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
+
+**Documentation (CC BY-SA 4.0).** You may use, share and adapt the documentation, also commercially, under these conditions:
+
+- **Attribution.** Name SURF as the source, link to the licence and state whether you made changes.
+- **ShareAlike.** If you publish an adapted version, use the same or a compatible licence.
+
+Suggested attribution:
+
+> Edubadges and eduCredentials Metadata Model, SURF, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Source: https://github.com/edubadges/edubadges-server/wiki
+
+**Machine-readable files (CC0 1.0).** SURF waives its rights to these files as far as the law allows. You may copy them into your own software and change them without conditions, so they can be used under any software licence. A reference to the source is appreciated but not required.
+
+These licences do not cover:
+
+- the **software**: Edubadges server has its own licence, [AGPL-3.0](https://github.com/edubadges/edubadges-server/blob/develop/LICENSE);
+- **names and logos**, such as those of SURF, Edubadges and eduCredentials;
+- **standards and documents of others** that this wiki refers to, such as Open Badges and ELM. Their own terms apply.
