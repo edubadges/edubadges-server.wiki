@@ -1,3 +1,5 @@
+> This page describes the API of the current **Edubadges** service. It does not describe eduCredentials.
+
 ## External API
 
 The eduBadges Mobile API is protected with OpenID Connect. For the authorization of the user, we will use the OpenID `authorization_code ` flow. The mobile app must be added as a public Relying Party in SURFconext with the `authorization_code` and `refresh_token` grant types and the correct scope: `edubadges.nl/links`. Also the `email`, `sn`, `givenName` and `eduid` attributes must be added to the ARP. 

@@ -1,3 +1,5 @@
+> This page describes the API of the current **Edubadges** service. It does not describe eduCredentials.
+
 ## External API
 
 The eduBadges API is protected with OpenID Connect. For the PoC we will start with the Auth2.0 `client_credentials` flow. The SIS must be added as a Relying Party with the `client_credentials` grant type and the correct scope: `edubadges.nl/sis`

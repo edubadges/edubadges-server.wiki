@@ -1,10 +1,24 @@
-# Edubadges server wiki
+# Edubadges and eduCredentials: metadata model and APIs
 
-This wiki documents the **Edubadges Metadata Model** and the **APIs** of [Edubadges](https://www.surf.nl/en/services/flexible-education/edubadges), SURF's service for issuing digital credentials (edubadges) in Dutch vocational and higher education (MBO, HBO and WO). It is written for:
+This wiki documents the **Edubadges Metadata Model** and the **APIs** of [Edubadges](https://www.surf.nl/en/services/flexible-education/edubadges), SURF's service for issuing digital credentials (edubadges) in Dutch vocational and higher education (MBO, HBO and WO).
+
+> **Edubadges becomes eduCredentials.** eduCredentials is the next version of Edubadges. It starts with Open Badges 3.0 and the same 17 metadata extensions. Support for the wallet ecosystem comes next, followed by the European Learning Model (ELM). Support for the Comprehensive Learner Record (CLR) will be investigated after that. Learners keep the edubadges they already have and can convert them to eduCredentials themselves. See the [Roadmap](Roadmap-and-Maintenance#roadmap).
+
+| | Edubadges | eduCredentials |
+|---|---|---|
+| Status | Current service | Next version, in development |
+| Standard | Open Badges 2.1 | Open Badges 3.0; ELM later |
+| Issued credential | Edubadge | eduCredential |
+| Metadata model | v1 and v2 | v3 (draft) |
+| Specification | Pages 1, 2 and 3 | [OB3 page](eduCredentials-Metadata-Model-OB3) |
+
+In this wiki, **Edubadges** means the current service and its OB 2.1 model. **eduCredentials** means the next version. The name is also used for what is issued: the current service issues *edubadges*, the next version issues *eduCredentials*.
+
+The wiki is written for:
 
 - people at institutions who design badges or microcredentials;
-- developers who build systems that issue, store or verify edubadges;
-- standards specialists who map Edubadges to other models.
+- developers who build systems that issue, store or verify edubadges or eduCredentials;
+- standards specialists who map the metadata model to other models.
 
 Edubadges is based on the international **Open Badges 2.1** standard of 1EdTech, which has three building blocks:
 
@@ -14,9 +28,9 @@ Edubadges is based on the international **Open Badges 2.1** standard of 1EdTech,
 
 Open Badges is a generic, global standard and leaves out the concepts European education uses to make learning comparable, such as ECTS, EQF level and learning outcomes. Edubadges adds those through **17 metadata extensions**. Ten were part of the original model. Seven were added later to meet the EU Council Recommendation on micro-credentials (2022), for example form of participation, assessment type, supervision, quality assurance and stackability. The result is a superset of Open Badges: an edubadge is still a valid Open Badge, but it says much more about the education behind it.
 
-The model is maintained by SURF together with a Metadata Steering Group with members from MBO, HBO and WO. It is also evolving: the wiki describes how the same metadata will be expressed in **Open Badges 3.0**, which is built on W3C Verifiable Credentials. That is the direction of eduCredentials, the planned successor to Edubadges.
+The model is maintained by SURF together with a Metadata Steering Group with members from MBO, HBO and WO. eduCredentials uses the same 17 elements and expresses them in **Open Badges 3.0**, which is built on W3C Verifiable Credentials.
 
-**Current version:** metadata model **v2** (Open Badges 2.1). See [Versions and Changelog](https://github.com/edubadges/edubadges-server/wiki/Versions-and-Changelog) for status and history.
+**Current version:** metadata model **v2** (Open Badges 2.1), used by Edubadges. **In preparation:** **v3** (Open Badges 3.0), for eduCredentials. See [Versions and Changelog](https://github.com/edubadges/edubadges-server/wiki/Versions-and-Changelog) for status and history.
 
 ## Pages
 
@@ -25,12 +39,12 @@ Page | What you will find | Read it if you…
 [1 – Metadata Model Edubadges](https://github.com/edubadges/edubadges-server/wiki/1-%E2%80%90-Metadata-Model-Edubadges) | Background: purpose of the model, relation to Open Badges, HORA/MORA and HOVI, use in Dutch education, current developments (OB3, microcredentials, DC4EU, eduWallet, eduCredentials) and the Metadata Steering Group. | want to understand why the model exists and where it is heading
 [2 – Specification Metadata Model Edubadges](https://github.com/edubadges/edubadges-server/wiki/2-%E2%80%90-Specification-Metadata-Model-Edubadges) | The Issuer → BadgeClass → Assertion model, how Open Badges extensions work, and each of the 17 extensions explained with examples. | design badges or need to know what each field means
 [3 – Technical description of the Edubadges Metadata Model](https://github.com/edubadges/edubadges-server/wiki/3-%E2%80%90-Technical-description-of-the-Edubadges-Metadata-Model) | For each extension, the JSON-LD context, the JSON Schema and an example (version 2), plus conventions and how to migrate v1 data. | implement or validate the extensions in software
-[Edubadges Metadata Model OB3](https://github.com/edubadges/edubadges-server/wiki/Edubadges-Metadata-Model-OB3) | How the 17 extensions map onto Open Badges 3.0: native OB3 fields where they exist, one Edubadges OB3 extension for the rest, with the context, the schema and a complete example credential. | work on the move to Open Badges 3.0 / Verifiable Credentials
-| [Relationship to Open Badges 3, ELM, CLR and Wallets](https://github.com/edubadges/edubadges-server/wiki/Relationship-to-OB3-ELM-CLR-and-Wallets)| How do the standards  Open Badges 3, ELM, CLR, and wallets relate to the Edubadges Metadatamodel. | want to know how the Edubadges Metadatamodel relates to Open Badges 3, ELM, CLR, and wallets.
+[eduCredentials Metadata Model OB3](https://github.com/edubadges/edubadges-server/wiki/eduCredentials-Metadata-Model-OB3) | The draft model for eduCredentials. How the 17 extensions map onto Open Badges 3.0: native OB3 fields where they exist, one eduCredentials extension for the rest, with the context, the schema and a complete example credential. | work on the move to Open Badges 3.0 / Verifiable Credentials
+| [Relationship to Open Badges 3, ELM, CLR and Wallets](https://github.com/edubadges/edubadges-server/wiki/Relationship-to-OB3-ELM-CLR-and-Wallets)| How the metadata model relates to Open Badges 3.0, ELM, CLR and wallets, and in which order eduCredentials will support them. | want to know how the Edubadges Metadatamodel relates to Open Badges 3, ELM, CLR, and wallets.
 | [Versions and Changelog](https://github.com/edubadges/edubadges-server/wiki/Versions-and-Changelog) | Which version of the metadata model is current, which are still supported, the versioning and deprecation rules, and a changelog. | need to know which version to implement or whether existing badges stay valid |
-| [Roadmap and Maintenance](https://github.com/edubadges/edubadges-server/wiki/Roadmap-and-Maintenance) | Who maintains the model, how changes are decided by the Metadata Steering Group, and what is planned (OB3, ELM, eduCredentials). | want to know where the model is heading or how decisions are made |
+| [Roadmap and Maintenance](https://github.com/edubadges/edubadges-server/wiki/Roadmap-and-Maintenance) | Who maintains the model, how changes are decided by the Metadata Steering Group, and what is planned for eduCredentials (OB3, wallets, ELM, CLR). | want to know where the model is heading or how decisions are made |
 | [Contributing](https://github.com/edubadges/edubadges-server/wiki/Contributing) | How to contribute code, report errors or security issues, and propose changes to the metadata model. | want to contribute or propose a change |
-[API](https://github.com/edubadges/edubadges-server/wiki/API) | The external API that student information systems (SIS) use to award edubadges directly, secured with OpenID Connect. | connect an institution's system to Edubadges
+[API](https://github.com/edubadges/edubadges-server/wiki/API) | The external API of the current Edubadges service, which student information systems (SIS) use to award edubadges directly, secured with OpenID Connect. | connect an institution's system to Edubadges
 [Mobile API](https://github.com/edubadges/edubadges-server/wiki/Mobile-API) | Authentication and use of the API for the Edubadges mobile app (authorization code flow, SURFconext configuration). | build or configure the mobile app
 
 **Suggested reading order:** start with page 1 for context, then page 2 for the meaning of the metadata. Use page 3 or the OB3 page for implementation. The two API pages are independent of the metadata pages.

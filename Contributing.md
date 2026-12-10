@@ -1,17 +1,19 @@
 # Contributing
 
-Edubadges welcomes contributions from institutions, developers and standards specialists. There are two kinds of contribution, and they follow different routes:
+Edubadges and eduCredentials welcome contributions from institutions, developers and standards specialists. There are two kinds of contribution, and they follow different routes:
 
 | You want to… | Route | Decided by |
 |---|---|---|
-| Fix a bug, improve code, tests or the API | Pull request on [edubadges-server](https://github.com/edubadges/edubadges-server) or [edubadges-ui](https://github.com/edubadges/edubadges-ui) | SURF Edubadges team |
+| Fix a bug, improve code, tests or the API | Pull request on [edubadges-server](https://github.com/edubadges/edubadges-server) or [edubadges-ui](https://github.com/edubadges/edubadges-ui); for eduCredentials, on the repository concerned in [github.com/educredentials](https://github.com/educredentials) | SURF Edubadges team |
 | Correct or clarify the wiki (typos, broken links, unclear text) | Issue with label `documentation` | SURF Edubadges team |
-| Change the **Edubadges Metadata Model** (new field, new extension, new enumeration value, changed meaning or validation) | Issue with label `metadata-change` (see below) | Metadata Steering Group |
+| Change the **metadata model** of Edubadges or eduCredentials (new field, new extension, new enumeration value, changed meaning or validation) | Issue with label `metadata-change` (see below) | Metadata Steering Group |
 | Report a security vulnerability | **Not** a public issue — see [Security](#security) | SURF Edubadges team |
 
 All contributors are expected to follow the [Code of Conduct](https://github.com/edubadges/edubadges-server/blob/develop/CODE-OF-CONDUCT.md).
 
 ## Contributing code
+
+The steps below apply to the Edubadges repositories. For eduCredentials, follow the README of the repository concerned.
 
 1. **Open or find an issue first** for anything larger than a small fix, so the approach can be agreed before you invest time.
 2. **Fork** the repository and create a branch from `develop` (not `master`). Name it after the issue, e.g. `1234-fix-assertion-expiry`.
@@ -26,7 +28,7 @@ All contributors are expected to follow the [Code of Conduct](https://github.com
 
 ## Proposing a change to the metadata model
 
-Changes to the metadata model affect every institution that issues edubadges and every system that reads them, so they go through the [Metadata Steering Group](1-‐-Metadata-Model-Edubadges#metadata-steering-group) rather than straight into code.
+Changes to the metadata model affect every institution that issues edubadges or eduCredentials, and every system that reads them, so they go through the [Metadata Steering Group](1-‐-Metadata-Model-Edubadges#metadata-steering-group) rather than straight into code.
 
 **Who can propose?** Anyone. Proposals backed by an institution or a sector programme (e.g. the Npuls microcredentials programme) carry more weight, but are not required.
 
@@ -35,6 +37,7 @@ Changes to the metadata model affect every institution that issues edubadges and
 - **Problem:** what cannot be expressed today, and for whom (MBO, HBO, WO, employers, wallets…).
 - **Proposal:** the field(s), datatype, cardinality, allowed values, and on which object (Issuer, BadgeClass, Assertion).
 - **Alignment:** how the proposal relates to the EU Council Recommendation on micro-credentials, ELM/EDC, Open Badges 3.0 and HORA/MORA. Reuse an existing term where one exists.
+- **Version:** does it concern v2 (Edubadges), v3 (eduCredentials) or both?
 - **Impact:** is it backward compatible? What happens to badges already issued?
 - **Example:** a JSON example of the extension object.
 

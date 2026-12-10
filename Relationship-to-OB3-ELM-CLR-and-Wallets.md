@@ -1,32 +1,34 @@
 # Relationship to Open Badges 3, ELM, CLR and Wallets
 
-> **Status: draft, for review by the Metadata Steering Group.** Based on metadata model **v2** and the draft [OB3 profile](Edubadges-Metadata-Model-OB3). Sources checked on 10 December 2026.
+> **Status: draft, for review by the Metadata Steering Group.** Based on metadata model **v2** and the draft [OB3 profile](eduCredentials-Metadata-Model-OB3) (v3). Sources checked on 10 December 2026.
 
-The Edubadges Metadata Model defines **which educational information** a badge carries. Open Badges 3.0 (OB3) and the European Learning Model (ELM) are two ways to express that information. The Comprehensive Learner Record (CLR) bundles several credentials. A wallet stores and presents them. These are different layers, so an institution does not have to choose between "Edubadges" and "OB3" or "ELM".
+eduCredentials is the next version of Edubadges. It starts with Open Badges 3.0 and the 17 metadata extensions. Support for the wallet ecosystem comes next, followed by ELM. Support for CLR will be investigated after that. This page explains how these standards relate to the metadata model.
+
+The metadata model defines **which educational information** a credential carries. Open Badges 3.0 (OB3) and the European Learning Model (ELM) are two ways to express that information. The Comprehensive Learner Record (CLR) bundles several credentials. A wallet stores and presents them. These are different layers, so an institution does not have to choose between the metadata model and OB3 or ELM.
 
 ```mermaid
 flowchart TD
-    M["Edubadges Metadata Model<br/>17 elements"] --> OB2["Open Badges 2.1<br/>current, v2"]
-    M --> OB3["Open Badges 3.0<br/>draft profile"]
-    M --> ELM["ELM / European Digital Credential<br/>mapping on this page"]
-    OB3 --> CLR["CLR 2.0<br/>bundle of credentials"]
-    OB3 --> W["Wallet"]
-    CLR --> W
+    M["Metadata model<br/>17 elements"] --> OB2["Open Badges 2.1<br/>Edubadges, current"]
+    M --> OB3["Open Badges 3.0<br/>eduCredentials, step 1"]
+    M --> ELM["ELM / European Digital Credential<br/>eduCredentials, step 3"]
+    OB3 -.-> CLR["CLR 2.0<br/>to be investigated"]
+    OB3 --> W["Wallet<br/>eduCredentials, step 2"]
+    CLR -.-> W
     ELM --> E["Europass"]
     ELM -.->|"needs a wallet format"| W
 ```
 
-| | What it is | Relationship to Edubadges | Status |
+| | What it is | Relationship to the metadata model | Status |
 |---|---|---|---|
-| **Open Badges 2.1** | Badge standard with hosted or signed verification | Basis of v2: OB 2.1 plus 17 extensions | In use |
-| **Open Badges 3.0** | One achievement as a W3C Verifiable Credential | Native fields plus one Edubadges extension | Draft profile |
-| **ELM / EDC** | European data model for learning, and the sealed credential based on it | Same content in a richer structure | Mapping proposed here |
-| **CLR 2.0** | Verifiable Credential that contains other credentials | Container for edubadges in OB3 form; adds no metadata | Not planned |
-| **Wallet** | Application that holds and presents credentials | Sets requirements for format, signature and holder | Under investigation |
+| **Open Badges 2.1** | Badge standard with hosted or signed verification | Basis of v2: OB 2.1 plus 17 extensions | In use by Edubadges |
+| **Open Badges 3.0** | One achievement as a W3C Verifiable Credential | Native fields plus one extension | eduCredentials, step 1: draft profile |
+| **ELM / EDC** | European data model for learning, and the sealed credential based on it | Same content in a richer structure | eduCredentials, step 3: mapping proposed here |
+| **CLR 2.0** | Verifiable Credential that contains other credentials | Container for OB3 credentials; adds no metadata | To be investigated (step 4) |
+| **Wallet** | Application that holds and presents credentials | Sets requirements for format, signature and holder | eduCredentials, step 2 |
 
 ## Open Badges 3.0
 
-The field mapping is on the [OB3 page](Edubadges-Metadata-Model-OB3). In short:
+The field mapping is on the [OB3 page](eduCredentials-Metadata-Model-OB3). In short:
 
 | OB 2.1 | OB 3.0 |
 |---|---|
@@ -35,8 +37,8 @@ The field mapping is on the [OB3 page](Edubadges-Metadata-Model-OB3). In short:
 | Assertion | `OpenBadgeCredential` |
 | Hosted or signed verification | Cryptographic proof |
 
-- **An OB2 edubadge is not an OB3 credential.** It has to be issued again in the new format.
-- **Extensions stay optional for others.** OB3 does not allow an extension to be required. Other OB3 software can accept the credential and ignore the Edubadges properties.
+- **An OB2 edubadge is not an OB3 credential.** Learners will be able to convert an existing edubadge to an eduCredential in the new format. See [Existing edubadges](Roadmap-and-Maintenance#existing-edubadges).
+- **Extensions stay optional for others.** OB3 does not allow an extension to be required. Other OB3 software can accept the credential and ignore the additional properties.
 - **Some v2 content does not fit.** v2 allows several languages, countries and languages of instruction. The OB3 profile allows one of each.
 
 ## ELM and European Digital Credentials
@@ -89,22 +91,22 @@ Europass lets issuers use their own terms where its lists have no suitable value
 
 **Participation form** → *Mode of learning and assessment* (`http://data.europa.eu/snb/learning-assessment/…`)
 
-| Edubadges | ELM |
+| Metadata model | ELM |
 |---|---|
 | `Online` | Online (`920fbb3cbe`) |
 | `Onsite` | Presential (`9191af2ed9`) |
 | `Blended` | Blended (`e92d221e4d`) |
 | `WorkExperience` | Workbased (`729f3bed4b`) |
-| `Volunteering`, `PersonalizedLearningActivities`, `ByChoiceOfParticipant` | No match; use an Edubadges term |
+| `Volunteering`, `PersonalizedLearningActivities`, `ByChoiceOfParticipant` | No match; use a term of our own |
 
 **Assessment type** → *Assessment type* (`http://data.europa.eu/snb/assessment/…`)
 
-| Edubadges | ELM |
+| Metadata model | ELM |
 |---|---|
 | `Portfolio` | portfolio (`4f03b91c0e`) |
 | `ApplicationOfSkill` | practical assessment (`6a4db9f11d`) |
 | `Testing` | Ambiguous: written examination (`6e6cb2cc78`), oral examination (`d30284d7df`) or quiz (`b1b68f6735`) |
-| `RecognitionOfPriorLearning`, `PersonalizedAssessment`, `ByChoiceOfParticipant` | No match; use an Edubadges term |
+| `RecognitionOfPriorLearning`, `PersonalizedAssessment`, `ByChoiceOfParticipant` | No match; use a term of our own |
 
 **Supervision** → *Method of supervision and verification*
 
@@ -121,7 +123,7 @@ The European list has four concepts; Edubadges v2 has five values. The likely ca
 
 ### Example
 
-This is the badge from the [OB3 page](Edubadges-Metadata-Model-OB3#complete-example) in ELM. Labels, concept schemes and repeated organisation details are left out here.
+This is the badge from the [OB3 page](eduCredentials-Metadata-Model-OB3#complete-example) in ELM. Labels, concept schemes and repeated organisation details are left out here.
 
 ```json
 {
@@ -149,7 +151,7 @@ This is the badge from the [OB3 page](Edubadges-Metadata-Model-OB3#complete-exam
         "grade": { "type": "Note", "noteLiteral": { "en": "8" } }
       },
       "specifiedBy": {
-        "id": "https://api.edubadges.nl/public/badges/data-science-intro",
+        "id": "https://api.educredentials.nl/public/badges/data-science-intro",
         "type": "Qualification",
         "title": { "en": "Introduction to Data Science" },
         "isPartialQualification": true,
@@ -187,7 +189,7 @@ The complete version is `ho-v2-elm-credential.json`. It leaves out supervision, 
 
 ### Generate OB3 and ELM from the same source
 
-OB3 and ELM should each be generated from the Edubadges metadata. Converting OB3 to ELM loses information that ELM can hold:
+eduCredentials should generate OB3 and ELM each from its own source metadata. Converting OB3 to ELM loses information that ELM can hold:
 
 | Element | v2 | OB3 profile | ELM |
 |---|---|---|---|
@@ -196,9 +198,9 @@ OB3 and ELM should each be generated from the Edubadges metadata. Converting OB3
 
 ## CLR
 
-A CLR is itself a Verifiable Credential. It contains one or more other credentials and can describe how the achievements relate. An edubadge in OB3 form can be included without changes, so **no extra Edubadges metadata is needed**.
+A CLR is itself a Verifiable Credential. It contains one or more other credentials and can describe how the achievements relate. An eduCredential can be included without changes, so **no extra metadata is needed**.
 
-| | `stacksInto` (Edubadges) | `association` (CLR) |
+| | `stacksInto` (metadata model) | `association` (CLR) |
 |---|---|---|
 | Says | This badge *can* count towards a larger credential | These achievements *are* related, according to the publisher |
 | Recorded in | The badge definition | The learner's record |
@@ -218,7 +220,7 @@ A CLR is itself a Verifiable Credential. It contains one or more other credentia
         "type": "Association",
         "associationType": "isParentOf",
         "sourceId": "https://www.example.org/programmes/data-science-certificate",
-        "targetId": "https://api.edubadges.nl/public/badges/data-science-intro"
+        "targetId": "https://api.educredentials.nl/public/badges/data-science-intro"
       }
     ]
   }
@@ -229,13 +231,13 @@ A CLR is itself a Verifiable Credential. It contains one or more other credentia
 
 **When to use it.** A CLR is useful when a learner needs one signed overview, for example a set of microcredentials that led to a certificate. ELM covers part of this with `hasPart`, but Europass does not support stacking credentials that are already sealed. A CLR keeps the original signed credentials.
 
-**Recommendation.** Do not add CLR to the model now. Keep `Achievement` identifiers stable, because CLR associations refer to them.
+**Plan.** Support for CLR will be investigated after OB3, wallets and ELM. Questions for that investigation: who needs the overview, who publishes and signs it, and does `hasPart` in ELM already cover the need? One choice matters now: keep `Achievement` identifiers stable, because CLR associations refer to them.
 
 ## Wallets
 
 A credential that fits *a* wallet does not automatically fit the *European Digital Identity (EUDI) Wallet*. The table follows version 3.0 of its Architecture and Reference Framework (ARF).
 
-| Attestation | Formats allowed | Meaning for Edubadges |
+| Attestation | Formats allowed | Meaning for eduCredentials |
 |---|---|---|
 | Qualified, or issued for a public authentic source | ISO/IEC 18013-5 or SD-JWT VC | OB3 and ELM credentials cannot be used as they are; the content needs a representation in one of these formats |
 | Non-qualified | The two above, or W3C Verifiable Credentials 2.0 | OB3 is possible in principle, but wallets do not have to support this format |
@@ -271,9 +273,9 @@ The example on the OB3 page shows the metadata. A credential issued to a wallet 
 
 None of this changes the 17 metadata elements. It belongs in an issuance profile next to the metadata model.
 
-### Current direction in eduCredentials
+### Direction for eduCredentials
 
-The [ec-issuer documentation](https://github.com/educredentials/ec-issuer) describes two routes: OB3 credentials to a wallet through OpenID4VCI, and ELM credentials as a downloadable file for Europass.
+Support for the wallet ecosystem is part of the [roadmap](Roadmap-and-Maintenance#roadmap). The [ec-issuer documentation](https://github.com/educredentials/ec-issuer) describes two routes: OB3 credentials to a wallet through OpenID4VCI, and ELM credentials as a downloadable file for Europass.
 
 ## Open questions for the Metadata Steering Group
 
@@ -286,7 +288,7 @@ The [ec-issuer documentation](https://github.com/educredentials/ec-issuer) descr
 
 ## Sources
 
-- Edubadges: [technical description v2](3-‐-Technical-description-of-the-Edubadges-Metadata-Model), [OB3 profile](Edubadges-Metadata-Model-OB3), [roadmap](Roadmap-and-Maintenance)
+- Edubadges and eduCredentials: [technical description v2](3-‐-Technical-description-of-the-Edubadges-Metadata-Model), [OB3 profile](eduCredentials-Metadata-Model-OB3), [roadmap](Roadmap-and-Maintenance)
 - 1EdTech: [Open Badges 3.0](https://www.imsglobal.org/spec/ob/v3p0/), [CLR 2.0](https://www.imsglobal.org/spec/clr/v2p0/)
 - European Commission: [ELM Browser](https://europa.eu/europass/elm-browser/index.html), [ELM v3 shapes and samples (archived)](https://github.com/european-commission-empl/European-Learning-Model), [Europass mapping for micro-credentials](https://europass.europa.eu/system/files/2026-05/MC-Mapping.pdf), [how to issue EDCs](https://europass.europa.eu/en/how-issue-european-digital-credentials-learning)
 - EUDI Wallet: [Architecture and Reference Framework](https://github.com/eu-digital-identity-wallet/eudi-doc-architecture-and-reference-framework) (section 5.4; requirements ARB_01 and ARB_01a), [rulebook catalogue](https://github.com/eu-digital-identity-wallet/eudi-doc-attestation-rulebooks-catalog)
