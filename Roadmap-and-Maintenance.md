@@ -55,7 +55,7 @@ The next version of Edubadges is called **eduCredentials**. New standards are ad
 
 ### Step 3: ELM
 
-- Finalise the [proposed mapping](Relationship-to-OB3-ELM-CLR-and-Wallets#elm-and-european-digital-credentials) of the 17 extensions, so that the same content can also be issued as a European Digital Credential.
+- Finalise the [proposed mapping](eduCredentials-Metadata-Model-ELM) of the 17 extensions, so that the same content can also be issued as a European Digital Credential.
 
 ### Step 4: CLR
 

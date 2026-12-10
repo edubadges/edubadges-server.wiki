@@ -22,7 +22,7 @@ flowchart TD
 |---|---|---|---|
 | **Open Badges 2.1** | Badge standard with hosted or signed verification | Basis of v2: OB 2.1 plus 17 extensions | In use by Edubadges |
 | **Open Badges 3.0** | One achievement as a W3C Verifiable Credential | Native fields plus one extension | eduCredentials, step 1: draft profile |
-| **ELM / EDC** | European data model for learning, and the sealed credential based on it | Same content in a richer structure | eduCredentials, step 3: mapping proposed here |
+| **ELM / EDC** | European data model for learning, and the sealed credential based on it | Same content in a richer structure | eduCredentials, step 3: [draft mapping](eduCredentials-Metadata-Model-ELM) |
 | **CLR 2.0** | Verifiable Credential that contains other credentials | Container for OB3 credentials; adds no metadata | To be investigated (step 4) |
 | **Wallet** | Application that holds and presents credentials | Sets requirements for format, signature and holder | eduCredentials, step 2 |
 
@@ -55,137 +55,15 @@ OB3 puts almost everything on one `Achievement`. ELM spreads it over linked clas
 | How was it assessed? | `LearningAssessment` and its specification |
 | Who awarded it? | `AwardingProcess` with an `Organisation` |
 
-### Mapping of the 17 extensions
+### How well do the 17 extensions fit?
 
-Paths start at one of these points:
+The full mapping, value lists and an example credential are on [eduCredentials Metadata Model ELM](eduCredentials-Metadata-Model-ELM). In short:
 
-- **claim** = `credentialSubject.hasClaim` (a `LearningAchievement`)
-- **spec** = `credentialSubject.hasClaim.specifiedBy` (the badge definition)
-- **org** = `issuer` and `claim.awardedBy.awardingBody` (the institution)
+- **Fits directly:** institution name and identifiers, grading table, ECTS and learning outcomes.
+- **Needs conversion or a choice:** for example language, EQF level, programme code, participation form, assessment type, supervision and grade.
+- **No full equivalent:** whether a microcredential is standalone or stackable.
 
-Fit: ● direct, ◐ needs conversion or a choice, ○ no full equivalent.
-
-\# | Extension | ELM location | Fit | Note
--- | -- | -- | -- | --
-1 | InstitutionCountry | `org.location.address.countryCode` | ◐ | Convert the 2-letter code to the EU country list (`NL` → `…/country/NLD`).
-2 | InstitutionName | `org.legalName` | ● | Multilingual in both.
-3 | InstitutionIdentifier | `org.identifier[]` (`schemeName`, `notation`) | ● | Use the scheme name from v2, such as `BRIN`.
-4 | GradingTable | `claim.provenBy.specifiedBy.gradingScheme.supplementaryDocument` | ● | `GradingScheme` also needs a title.
-5 | Language | `spec.influencedBy.language` | ◐ | Convert the BCP 47 tag to the EU language list (`en` → `…/language/ENG`). The region is lost.
-6 | ECTS | `spec.creditPoint` | ● | Framework: European Credit Transfer System.
-7 | StudyLoad | `spec.volumeOfLearning` | ◐ | ISO 8601 duration: 140 hours is `PT140H`.
-8 | TimeInvestment | `spec.volumeOfLearning` | ◐ | Same property as 7, so the difference between the two disappears.
-9 | EQF | `spec.eqfLevel` | ◐ | Only available if `spec` is a `Qualification`. See open question 1.
-10 | LearningOutcome | `spec.learningOutcome[].title` | ● | ELM can also link each outcome to ESCO skills; v2 has no field for that.
-11 | EducationProgramIdentifier | `spec.isPartOf.identifier` | ◐ | The code identifies the programme the badge belongs to, not the badge. ELM also requires the programme's title.
-12 | ParticipationForm | `spec.influencedBy.mode[]` | ◐ | See value lists.
-13 | AssessmentType | `claim.provenBy.specifiedBy.dcType` | ◐ | One type per assessment. See value lists.
-14 | SupervisionType | `claim.provenBy.idVerification` | ◐ | See value lists.
-15 | QualityAssurance | `evidence.accreditation` | ◐ | Europass also uses this for self-attested quality information. ELM requires an accrediting agent, which v2 does not record.
-16 | IntegrationOptions | `spec.isPartOf` | ○ | `stacksInto` fits if the title of the larger credential is known. `Standalone` and `Stackable` have no equivalent.
-17 | GradeAchieved | `claim.provenBy.grade` | ◐ | Optional in v2, but required in ELM as soon as a `LearningAssessment` is included.
-
-### Value lists
-
-Europass lets issuers use their own terms where its lists have no suitable value. The mappings below are proposals.
-
-**Participation form** → *Mode of learning and assessment* (`http://data.europa.eu/snb/learning-assessment/…`)
-
-| Metadata model | ELM |
-|---|---|
-| `Online` | Online (`920fbb3cbe`) |
-| `Onsite` | Presential (`9191af2ed9`) |
-| `Blended` | Blended (`e92d221e4d`) |
-| `WorkExperience` | Workbased (`729f3bed4b`) |
-| `Volunteering`, `PersonalizedLearningActivities`, `ByChoiceOfParticipant` | No match; use a term of our own |
-
-**Assessment type** → *Assessment type* (`http://data.europa.eu/snb/assessment/…`)
-
-| Metadata model | ELM |
-|---|---|
-| `Portfolio` | portfolio (`4f03b91c0e`) |
-| `ApplicationOfSkill` | practical assessment (`6a4db9f11d`) |
-| `Testing` | Ambiguous: written examination (`6e6cb2cc78`), oral examination (`d30284d7df`) or quiz (`b1b68f6735`) |
-| `RecognitionOfPriorLearning`, `PersonalizedAssessment`, `ByChoiceOfParticipant` | No match; use a term of our own |
-
-**Supervision** → *Method of supervision and verification*
-
-The European list has four concepts; Edubadges v2 has five values. The likely cause is that v2 splits supervised assessment with identity verification into online and on-site. The `mode` of the assessment (Online or Presential) can carry that split. The labels of three of the four concepts still have to be confirmed before this mapping is fixed.
-
-### What ELM needs that v2 does not provide
-
-| Needed | Why | Possible source |
-|---|---|---|
-| Learner's name and other identifying data | v2 identifies the recipient by a (hashed) e-mail address; Europass identifies the learner as a person | eduID or the institution, at the time of issue |
-| eIDAS identifier of the issuer | Required for the issuer in the EDC profile | The electronic seal |
-| Electronic seal | Required to issue an EDC | Trust service provider, or a party that seals on the institution's behalf |
-| Titles for the assessment, programme and target credential | Required by each ELM class | Student information system, or fixed texts |
-
-### Example
-
-This is the badge from the [OB3 page](eduCredentials-Metadata-Model-OB3#complete-example) in ELM. Labels, concept schemes and repeated organisation details are left out here.
-
-```json
-{
-  "type": ["VerifiableCredential", "EuropeanDigitalCredential"],
-  "issuer": {
-    "id": "https://ror.org/057w15z03",
-    "type": "Organisation",
-    "legalName": {
-      "nl": "Erasmus Universiteit Rotterdam",
-      "en": "Erasmus University Rotterdam"
-    },
-    "identifier": [
-      { "type": "Identifier", "schemeName": "BRIN", "notation": "21PE" }
-    ]
-  },
-  "credentialSubject": {
-    "type": "Person",
-    "fullName": { "en": "Jan Jansen" },
-    "hasClaim": {
-      "type": "LearningAchievement",
-      "title": { "en": "Introduction to Data Science" },
-      "provenBy": {
-        "type": "LearningAssessment",
-        "title": { "en": "Final assessment" },
-        "grade": { "type": "Note", "noteLiteral": { "en": "8" } }
-      },
-      "specifiedBy": {
-        "id": "https://api.educredentials.nl/public/badges/data-science-intro",
-        "type": "Qualification",
-        "title": { "en": "Introduction to Data Science" },
-        "isPartialQualification": true,
-        "eqfLevel": { "id": "http://data.europa.eu/snb/eqf/7", "type": "Concept" },
-        "creditPoint": {
-          "type": "CreditPoint",
-          "framework": {
-            "id": "http://data.europa.eu/snb/education-credit/6fcec5c5af",
-            "type": "Concept"
-          },
-          "point": "2.5"
-        },
-        "isPartOf": [
-          {
-            "type": "Qualification",
-            "title": { "nl": "Algemene Cultuurwetenschappen" },
-            "identifier": {
-              "type": "Identifier",
-              "schemeName": "CROHO",
-              "notation": "56823"
-            }
-          }
-        ]
-      }
-    }
-  }
-}
-```
-
-The complete version is `ho-v2-elm-credential.json`. It leaves out supervision, because that value list is not yet confirmed. Validation results:
-
-- **SHACL:** tested against the Commission's *EDC generic* shapes as published on GitHub. One requirement is not met: the issuer's eIDAS identifier. The Commission's own unsealed sample lacks it too; its sealed sample has it.
-- **JSON Schema:** valid against the EBSI schema for ELM 3.2, after adding the extra `VerifiableAttestation` type that EBSI requires.
-- **Still to do:** test against the current ELM release. The GitHub repository is archived, and the ELM Browser now publishes version 3.3.1.
+An EDC also needs information that the metadata model does not contain, such as the learner's name and an electronic seal.
 
 ### Generate OB3 and ELM from the same source
 
@@ -279,12 +157,10 @@ Support for the wallet ecosystem is part of the [roadmap](Roadmap-and-Maintenanc
 
 ## Open questions for the Metadata Steering Group
 
-1. **Qualification or not?** ELM only offers `eqfLevel` on a `Qualification`. Is it acceptable to describe a course or microcredential as a (partial) qualification, when it may not be formally classified in the NLQF?
-2. **Programme code in OB3.** v2 says the CROHO or CREBO code identifies the programme the badge *belongs to*. The OB3 profile puts it in `achievement.otherIdentifier`, which identifies the achievement itself. Should this move, for example to an `alignment`?
-3. **Grade.** If no grade was recorded, may an ELM credential state "Passed", or should the assessment only be described in the specification?
-4. **Quality assurance.** Who is the accrediting agent for the sector quality frameworks: the institution, the sector association or another body?
-5. **ESCO.** Should the model get an optional field to link learning outcomes to ESCO skills?
-6. **Learner identity.** Which personal data may be included in an ELM or wallet credential, and from which source?
+1. **Programme code in OB3.** v2 says the CROHO or CREBO code identifies the programme the badge *belongs to*. The OB3 profile puts it in `achievement.otherIdentifier`, which identifies the achievement itself. Should this move, for example to an `alignment`?
+2. **Learner identity.** Which personal data may be included in an ELM or wallet credential, and from which source?
+
+Questions about ELM are on [eduCredentials Metadata Model ELM](eduCredentials-Metadata-Model-ELM#open-questions-for-the-metadata-steering-group).
 
 ## Sources
 
