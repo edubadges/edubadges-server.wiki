@@ -57,7 +57,7 @@ Format: newest first. Types: **Added**, **Changed**, **Deprecated**, **Removed**
 - Full field-by-field list: [What changed in v2](3-‐-Technical-description-of-the-Edubadges-Metadata-Model#what-changed-in-v2).
 
 ### v1.1
-- **Added:** seven extensions for the EU Council Recommendation on micro-credentials (2022): ParticipationForm, AssessmentType, SupervisionType, QualityAssurance, IntegrationOptions, [TBD: confirm the remaining two].
+- **Added:** seven extensions for the EU Council Recommendation on micro-credentials (2022): ParticipationForm, AssessmentType, SupervisionType, QualityAssurance, IntegrationOptions.
 
 ### v1.0
 - **Added:** the original ten extensions.
