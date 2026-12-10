@@ -27,8 +27,8 @@ flowchart BT
         OB --> DC["Digital credential"]
     end
     subgraph SERVICE["Which service?"]
-        EB["Edubadge"]
-        EC["eduCredential"]
+        EB["Edubadges"]
+        EC["eduCredentials"]
     end
     DC --> C
     EB -->|"Open Badges 2.1"| OB
