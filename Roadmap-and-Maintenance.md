@@ -7,20 +7,20 @@ This page explains who maintains the Edubadges Metadata Model, how changes are d
 | Role | Who | Responsibility |
 |---|---|---|
 | **Owner** | SURF, Edubadges team | Publishes the specification, contexts and schemas; keeps them online; implements the model in Edubadges server; chairs the steering group. |
-| **Decision body** | [Metadata Steering Group](1-‐-Metadata-Model-Edubadges#metadata-steering-group) — representatives of MBO, HBO, WO, the HO and MBO microcredentials pilots, and SURF | Approves, rejects or defers proposed changes to the model and to related functionality. |
+| **Decision body** | [Metadata Steering Group = Change Advisory Board (CAB)](1-‐-Metadata-Model-Edubadges#metadata-steering-group) — representatives of MBO, HBO, WO, the HO and MBO microcredentials pilots, and SURF | Approves, rejects or defers proposed changes to the model and to related functionality. |
 | **Contributors** | Anyone: institutions, suppliers, standards specialists | Propose changes, review drafts, report errors. See [Contributing](Contributing). |
 | **Contact** | support@edubadges.nl | First point of contact for questions about the model. |
 
 ## Change process
 
 ```
-Proposal ──► Triage ──► Steering Group ──► Draft spec ──► Review ──► Publish ──► Implement
+Proposal ──► Triage ──► Change Advisory Board  ──► Draft spec ──► Review ──► Publish ──► Implement
  (issue)     (SURF)       (decision)      (wiki + JSON)   (public)  (new version) (server)
 ```
 
 1. **Proposal.** Someone opens an issue with label `metadata-change` (template in [Contributing](Contributing#proposing-a-change-to-the-metadata-model)).
 2. **Triage** (SURF, within 4 weeks). SURF checks completeness, alignment with OB3/ELM/EU microcredential elements, and impact. Editorial issues are fixed directly.
-3. **Steering Group decision.** Proposals are discussed at the next meeting. Outcome: *accepted*, *rejected* (with reasons), or *deferred*. The decision is recorded in the issue.
+3. **Change Advisory Board decision.** Proposals are discussed at the next meeting. Outcome: *accepted*, *rejected* (with reasons), or *deferred*. The decision is recorded in the issue.
 4. **Draft specification.** SURF drafts the change for pages 2 and 3 and the context, schema and example files, in a pull request or a draft wiki page.
 5. **Public review.** The draft is open for comments for at least 4 weeks.
 6. **Publish.** The change is published as a new model version following [Versions and Changelog](Versions-and-Changelog), with migration guidance.
