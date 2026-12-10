@@ -8,7 +8,7 @@ Terms such as *digital badge*, *microcredential* and *edubadge* are often used a
 |---|---|
 | **What** is recognised, and how large is it? | Credential, microcredential, macrocredential |
 | **In which form** is it recorded? | Digital credential, digital badge, Open Badge |
-| **Which service** issued it? | Edubadge, eduCredential |
+| **Which service** issued it? | Edubadges, eduCredentials |
 
 To describe a certificate properly, answer all three. For example: *a microcredential (what), recorded as an Open Badge (form), issued by Edubadges (service)*.
 
